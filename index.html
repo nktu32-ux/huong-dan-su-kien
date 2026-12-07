@@ -1,15 +1,20 @@
 <!DOCTYPE html>
-<html lang="vi" class="light">
+<html lang="vi">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>VKU Logistics Command Center | OLP'26 & ICPC Asia Danang 2026</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#F6F7F4" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#13181B" media="(prefers-color-scheme: dark)" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23176B7A'/%3E%3Ctext x='32' y='40' text-anchor='middle' font-family='sans-serif' font-weight='800' font-size='22' fill='white'%3EVKU%3C/text%3E%3C/svg%3E" />
+  <title>Cẩm nang Tình nguyện viên · OLP'26 & ICPC Asia Danang 2026 | VKU</title>
+
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Google Fonts: Inter -->
+
+  <!-- Google Fonts: Be Vietnam Pro (optimized for Vietnamese) + JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
 
   <script>
     tailwind.config = {
@@ -17,417 +22,872 @@
       theme: {
         extend: {
           fontFamily: {
-            sans: ['Inter', 'system-ui', 'sans-serif'],
+            sans: ['"Be Vietnam Pro"', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace'],
           },
-          colors: {
-            vku: {
-              blue: '#0056b3',
-              blueDark: '#003d82',
-              blueLight: '#e6f0fa',
-              red: '#e11d48',
-              yellow: '#f59e0b',
-            }
-          }
-        }
-      }
+        },
+      },
     };
   </script>
 
   <style>
+    /* =========================================================================
+       SEMANTIC COLOR TOKENS — Restful Warm Paper + Calm Ocean Teal & Sage
+       All text pairings verified >= 4.5:1 contrast in both Light & Dark themes
+       ========================================================================= */
     :root {
-      --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+      color-scheme: light;
+      --bg-canvas: #F6F7F4;
+      --bg-surface: #FFFFFF;
+      --bg-subtle: #EEF1EC;
+      --bg-hover: #E6EBE4;
+      --border-subtle: #E1E5DD;
+      --border-strong: #CDD4C8;
+
+      --ink-primary: #172329;
+      --ink-body: #32434C;
+      --ink-muted: #566871;
+
+      --brand: #176B7A;
+      --brand-hover: #125663;
+      --brand-on: #FFFFFF;
+      --brand-soft: #E5F3F5;
+      --brand-soft-ink: #11525E;
+      --brand-border: #B8DCE3;
+
+      --done-bg: #E8F4EE;
+      --done-ink: #1E6449;
+      --done-border: #B8DFCC;
+
+      --warn-bg: #FCF3E4;
+      --warn-ink: #8E510E;
+      --warn-border: #EDD1A3;
+
+      --alert-bg: #FBECEE;
+      --alert-ink: #A8323B;
+      --alert-border: #EDC1C6;
+
+      --shadow-card: 0 1px 2px rgba(23, 35, 41, 0.04), 0 1px 1px rgba(23, 35, 41, 0.02);
+      --shadow-float: 0 10px 28px rgba(23, 35, 41, 0.14);
+      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    html.dark {
+      color-scheme: dark;
+      --bg-canvas: #12171A;
+      --bg-surface: #1A2125;
+      --bg-subtle: #222B30;
+      --bg-hover: #2A353B;
+      --border-subtle: #2A353B;
+      --border-strong: #3A4850;
+
+      --ink-primary: #EDF2F4;
+      --ink-body: #CBD5DA;
+      --ink-muted: #93A5AE;
+
+      --brand: #4EB0C0;
+      --brand-hover: #64C0CF;
+      --brand-on: #0D1E22;
+      --brand-soft: #173036;
+      --brand-soft-ink: #86D3E0;
+      --brand-border: #254C55;
+
+      --done-bg: #173127;
+      --done-ink: #7FD3B0;
+      --done-border: #254E3E;
+
+      --warn-bg: #332717;
+      --warn-ink: #ECC07B;
+      --warn-border: #554022;
+
+      --alert-bg: #361D21;
+      --alert-ink: #F29BA2;
+      --alert-border: #5E2E35;
+
+      --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.24);
+      --shadow-float: 0 12px 32px rgba(0, 0, 0, 0.45);
+    }
+
+    html {
+      scroll-behavior: smooth;
     }
 
     body {
-      font-family: 'Inter', system-ui, sans-serif;
-      transition: background-color 0.35s var(--ease-smooth), color 0.35s var(--ease-smooth);
+      background-color: var(--bg-canvas);
+      color: var(--ink-body);
+      font-family: "Be Vietnam Pro", system-ui, -apple-system, sans-serif;
       -webkit-tap-highlight-color: transparent;
+      transition: background-color 0.25s var(--ease-out), color 0.25s var(--ease-out);
     }
 
-    /* Smooth Sliding Pill Indicator */
-    .nav-pill-indicator {
-      transition: transform 0.4s var(--ease-smooth), width 0.4s var(--ease-smooth);
-      will-change: transform, width;
+    .surface-card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      box-shadow: var(--shadow-card);
     }
 
-    /* Smooth Accordion using CSS Grid */
+    .surface-subtle {
+      background-color: var(--bg-subtle);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .text-ink-primary { color: var(--ink-primary); }
+    .text-ink-body { color: var(--ink-body); }
+    .text-ink-muted { color: var(--ink-muted); }
+
+    .btn-brand {
+      background-color: var(--brand);
+      color: var(--brand-on);
+      transition: background-color 0.16s ease, opacity 0.16s ease;
+    }
+    .btn-brand:hover { background-color: var(--brand-hover); }
+    .btn-brand:active { opacity: 0.9; }
+
+    .btn-subtle {
+      background-color: var(--bg-subtle);
+      color: var(--ink-primary);
+      border: 1px solid var(--border-subtle);
+      transition: background-color 0.16s ease, border-color 0.16s ease;
+    }
+    .btn-subtle:hover { background-color: var(--bg-hover); }
+
+    .badge-brand {
+      background-color: var(--brand-soft);
+      color: var(--brand-soft-ink);
+      border: 1px solid var(--brand-border);
+    }
+    .badge-done {
+      background-color: var(--done-bg);
+      color: var(--done-ink);
+      border: 1px solid var(--done-border);
+    }
+    .badge-warn {
+      background-color: var(--warn-bg);
+      color: var(--warn-ink);
+      border: 1px solid var(--warn-border);
+    }
+    .badge-alert {
+      background-color: var(--alert-bg);
+      color: var(--alert-ink);
+      border: 1px solid var(--alert-border);
+    }
+
+    /* Accessible Focus Ring */
+    button:focus-visible,
+    a:focus-visible,
+    input:focus-visible,
+    [tabindex="0"]:focus-visible {
+      outline: 2px solid var(--brand);
+      outline-offset: 2px;
+    }
+
+    /* Smooth Accordion */
     .accordion-content {
       display: grid;
       grid-template-rows: 0fr;
-      transition: grid-template-rows 0.38s var(--ease-smooth), opacity 0.3s var(--ease-smooth);
       opacity: 0;
+      transition: grid-template-rows 0.28s var(--ease-out), opacity 0.22s ease;
     }
     .accordion-content.open {
       grid-template-rows: 1fr;
       opacity: 1;
     }
-    .accordion-inner {
-      overflow: hidden;
-    }
+    .accordion-inner { overflow: hidden; }
     .accordion-chevron {
-      transition: transform 0.35s var(--ease-smooth);
+      transition: transform 0.24s var(--ease-out);
     }
-    .accordion-chevron.open {
-      transform: rotate(180deg);
+    .accordion-chevron.open { transform: rotate(180deg); }
+
+    /* Panel Fade */
+    @keyframes panelEnter {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .panel-enter {
+      animation: panelEnter 0.22s var(--ease-out) both;
     }
 
-    /* Staggered Fade-Slide Animation */
-    @keyframes fadeSlideUp {
-      from {
-        opacity: 0;
-        transform: translateY(14px) scale(0.99);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0) scale(1);
-      }
-    }
-    .stagger-item {
-      animation: fadeSlideUp 0.42s var(--ease-smooth) both;
-    }
-
-    /* Tactile Button Press */
-    .tactile-btn {
-      transition: transform 0.2s var(--ease-smooth), background-color 0.25s var(--ease-smooth), box-shadow 0.25s var(--ease-smooth), border-color 0.25s var(--ease-smooth);
-    }
-    .tactile-btn:active {
-      transform: scale(0.94);
-    }
-
-    /* Smooth Progress Bar */
-    .progress-fill {
-      transition: width 0.6s var(--ease-smooth);
-    }
-
-    /* Toast Motion */
-    .toast-container {
-      transition: transform 0.42s var(--ease-smooth), opacity 0.35s var(--ease-smooth);
-      transform: translateY(120%);
+    /* Toast */
+    .toast-box {
+      background-color: var(--ink-primary);
+      color: var(--bg-canvas);
+      box-shadow: var(--shadow-float);
+      transform: translate(-50%, 140%);
       opacity: 0;
       pointer-events: none;
+      transition: transform 0.28s var(--ease-out), opacity 0.22s ease;
     }
-    .toast-container.show {
-      transform: translateY(0);
+    .toast-box.show {
+      transform: translate(-50%, 0);
       opacity: 1;
       pointer-events: auto;
     }
 
-    /* Custom Modal Motion */
-    .modal-backdrop {
-      transition: opacity 0.3s var(--ease-smooth);
+    /* Interactive SVG Map styling */
+    .map-building {
+      cursor: pointer;
+      transition: opacity 0.16s ease, filter 0.16s ease;
     }
-    .modal-panel {
-      transition: transform 0.35s var(--ease-smooth), opacity 0.3s var(--ease-smooth);
-    }
-
-    /* Hide scrollbar for horizontal filter bars */
-    .no-scrollbar::-webkit-scrollbar {
-      display: none;
-    }
-    .no-scrollbar {
-      -ms-overflow-style: none;
-      scrollbar-width: none;
+    .map-building:hover { opacity: 0.9; }
+    .map-building.selected .bldg-outline {
+      stroke: var(--brand);
+      stroke-width: 3.5;
     }
 
-    /* Tab Panel Transition */
-    .tab-panel {
-      animation: fadeSlideUp 0.35s var(--ease-smooth) both;
+    /* Hide scrollbar cleanly */
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* Theme-aware checklist dividers */
+    .checklist-list > * + * {
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    /* Bottom nav safe area */
+    .bottom-nav-safe {
+      padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+    }
+
+    /* Respect reduced motion */
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
     }
   </style>
 </head>
-<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 min-h-screen pb-16 selection:bg-vku-blue selection:text-white">
+<body class="min-h-screen antialiased selection:bg-[#176B7A] selection:text-white">
 
-  <!-- Top Header -->
-  <header class="sticky top-0 z-40 bg-white/85 dark:bg-slate-900/85 backdrop-blur-md border-b border-slate-200/80 dark:border-slate-800/80 transition-colors duration-300">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3">
-      <div class="flex items-center justify-between gap-3">
-        <!-- Brand & Title -->
-        <div class="flex items-center gap-3 min-w-0">
-          <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-gradient-to-br from-vku-blue to-blue-700 text-white flex flex-col items-center justify-center shadow-md shadow-blue-900/20 shrink-0 relative overflow-hidden">
-            <span class="font-extrabold text-sm tracking-tight leading-none">VKU</span>
-            <div class="absolute bottom-0 inset-x-0 h-1 flex">
-              <div class="w-1/2 bg-vku-red"></div>
-              <div class="w-1/2 bg-vku-yellow"></div>
-            </div>
-          </div>
-          <div class="min-w-0">
-            <div class="flex items-center gap-2 flex-wrap">
-              <h1 class="text-sm sm:text-base font-extrabold tracking-tight text-slate-900 dark:text-white truncate">
-                Logistics Command Center
-              </h1>
-              <span class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-vku-blueLight text-vku-blue dark:bg-blue-900/40 dark:text-blue-300">
-                07–11/12/2026
-              </span>
-            </div>
-            <p class="text-xs text-slate-500 dark:text-slate-400 truncate">
-              OLP'26 • OlpAI'26 • PROCON • ICPC Asia Danang | 470 Trần Đại Nghĩa
-            </p>
-          </div>
+  <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 btn-brand px-4 py-2 rounded-lg text-sm font-semibold">
+    Chuyển tới nội dung chính
+  </a>
+
+  <!-- ==================== DESKTOP LEFT SIDEBAR (lg+) ==================== -->
+  <aside
+    aria-label="Điều hướng chính"
+    class="hidden lg:flex lg:flex-col lg:fixed lg:inset-y-0 lg:left-0 lg:w-64 z-30 border-r"
+    style="background-color: var(--bg-surface); border-color: var(--border-subtle);"
+  >
+    <!-- Brand -->
+    <div class="p-5 border-b" style="border-color: var(--border-subtle);">
+      <div class="flex items-center gap-3">
+        <div
+          class="w-10 h-10 rounded-xl flex items-center justify-center font-extrabold text-sm tracking-tight shrink-0"
+          style="background-color: var(--brand); color: var(--brand-on);"
+          aria-hidden="true"
+        >
+          VKU
         </div>
+        <div class="min-w-0">
+          <div class="text-sm font-bold text-ink-primary leading-tight truncate">Cẩm nang TNV</div>
+          <div class="text-xs text-ink-muted mt-0.5 truncate">OLP'26 · ICPC Đà Nẵng</div>
+        </div>
+      </div>
+      <div class="mt-3 flex items-center justify-between text-xs px-2.5 py-1.5 rounded-lg surface-subtle">
+        <span class="font-medium text-ink-muted">Thời gian</span>
+        <span class="font-mono font-semibold text-ink-primary">07–11/12/2026</span>
+      </div>
+    </div>
 
-        <!-- Right Controls: Dark Mode Toggle -->
-        <div class="flex items-center gap-2 shrink-0">
-          <button
-            id="themeToggleBtn"
-            onclick="toggleTheme()"
-            aria-label="Chuyển đổi chế độ Sáng/Tối"
-            class="tactile-btn p-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-amber-300 border border-slate-200/70 dark:border-slate-700"
-            title="Chuyển chế độ Sáng / Tối"
-          >
-            <!-- Sun Icon (shown in dark mode) -->
-            <svg id="sunIcon" class="w-5 h-5 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <circle cx="12" cy="12" r="4"></circle>
-              <path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
-            </svg>
-            <!-- Moon Icon (shown in light mode) -->
-            <svg id="moonIcon" class="w-5 h-5 block dark:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
-            </svg>
-          </button>
+    <!-- Nav Links -->
+    <nav class="flex-1 p-3 space-y-1 overflow-y-auto">
+      <button
+        type="button"
+        data-nav="schedule"
+        onclick="switchTab('schedule')"
+        class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold text-left transition-colors min-h-[44px]"
+      >
+        <svg class="w-5 h-5 shrink-0" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+        <span class="flex-1 truncate">Lịch trực</span>
+        <span id="sidebarPinnedBadge" class="hidden text-[11px] font-mono font-semibold px-1.5 py-0.5 rounded-md badge-brand">0</span>
+      </button>
+
+      <button
+        type="button"
+        data-nav="map"
+        onclick="switchTab('map')"
+        class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold text-left transition-colors min-h-[44px]"
+      >
+        <svg class="w-5 h-5 shrink-0" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a2 2 0 01-2.828 0l-4.243-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+        <span class="flex-1 truncate">Bản đồ & Phòng</span>
+      </button>
+
+      <button
+        type="button"
+        data-nav="guide"
+        onclick="switchTab('guide')"
+        class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold text-left transition-colors min-h-[44px]"
+      >
+        <svg class="w-5 h-5 shrink-0" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+        <span class="flex-1 truncate">Tra cứu & Nội quy</span>
+      </button>
+
+      <button
+        type="button"
+        data-nav="hotline"
+        onclick="switchTab('hotline')"
+        class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold text-left transition-colors min-h-[44px]"
+      >
+        <svg class="w-5 h-5 shrink-0" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+        <span class="flex-1 truncate">Liên hệ BTC</span>
+      </button>
+    </nav>
+
+    <!-- Footer Controls in Sidebar -->
+    <div class="p-3 border-t space-y-2" style="border-color: var(--border-subtle);">
+      <a
+        href="https://www.olp.vn"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs font-medium btn-subtle min-h-[40px]"
+      >
+        <span>Cổng thông tin olp.vn</span>
+        <svg class="w-3.5 h-3.5 shrink-0 text-ink-muted" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+      </a>
+
+      <button
+        type="button"
+        onclick="toggleTheme()"
+        class="w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs font-semibold btn-subtle min-h-[40px]"
+        aria-label="Chuyển đổi giao diện Sáng hoặc Tối"
+      >
+        <span id="sidebarThemeLabel">Chế độ Tối</span>
+        <span class="theme-icon-slot" aria-hidden="true"></span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- ==================== MOBILE SLIM HEADER (< lg) ==================== -->
+  <header
+    class="lg:hidden sticky top-0 z-30 border-b backdrop-blur-md"
+    style="background-color: color-mix(in srgb, var(--bg-surface) 92%, transparent); border-color: var(--border-subtle);"
+  >
+    <div class="max-w-3xl mx-auto px-4 h-14 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div
+          class="w-9 h-9 rounded-xl flex items-center justify-center font-extrabold text-xs tracking-tight shrink-0"
+          style="background-color: var(--brand); color: var(--brand-on);"
+          aria-hidden="true"
+        >
+          VKU
+        </div>
+        <div class="min-w-0">
+          <h1 class="text-sm font-bold text-ink-primary leading-tight truncate">Cẩm nang TNV · VKU</h1>
+          <p class="text-[11px] text-ink-muted truncate">OLP'26 · OlpAI · PROCON · ICPC (07–11/12)</p>
         </div>
       </div>
 
-      <!-- Main 4-Tab Navigation with Sliding Pill Indicator -->
-      <nav class="mt-3 relative bg-slate-100/90 dark:bg-slate-800/80 p-1 rounded-2xl border border-slate-200/70 dark:border-slate-700/70 overflow-x-auto no-scrollbar">
-        <div id="mainTabContainer" class="relative grid grid-cols-4 min-w-[340px]">
-          <!-- Sliding Pill -->
-          <div
-            id="navPill"
-            class="nav-pill-indicator absolute top-0 bottom-0 left-0 rounded-xl bg-white dark:bg-slate-900 shadow-sm border border-slate-200/60 dark:border-slate-700 pointer-events-none"
-          ></div>
-
-          <button
-            data-tab="schedule"
-            onclick="switchMainTab('schedule')"
-            class="main-tab-btn relative z-10 py-2 px-2 sm:px-3 text-xs sm:text-sm font-semibold rounded-xl transition-colors duration-200 flex items-center justify-center gap-1.5 text-vku-blue dark:text-blue-400"
-          >
-            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/></svg>
-            <span class="truncate">Lịch trực</span>
-          </button>
-
-          <button
-            data-tab="map"
-            onclick="switchMainTab('map')"
-            class="main-tab-btn relative z-10 py-2 px-2 sm:px-3 text-xs sm:text-sm font-semibold rounded-xl transition-colors duration-200 flex items-center justify-center gap-1.5 text-slate-600 dark:text-slate-400"
-          >
-            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
-            <span class="truncate">Bản đồ</span>
-          </button>
-
-          <button
-            data-tab="rules"
-            onclick="switchMainTab('rules')"
-            class="main-tab-btn relative z-10 py-2 px-2 sm:px-3 text-xs sm:text-sm font-semibold rounded-xl transition-colors duration-200 flex items-center justify-center gap-1.5 text-slate-600 dark:text-slate-400"
-          >
-            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
-            <span class="truncate">Nội quy</span>
-          </button>
-
-          <button
-            data-tab="hotline"
-            onclick="switchMainTab('hotline')"
-            class="main-tab-btn relative z-10 py-2 px-2 sm:px-3 text-xs sm:text-sm font-semibold rounded-xl transition-colors duration-200 flex items-center justify-center gap-1.5 text-slate-600 dark:text-slate-400"
-          >
-            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
-            <span class="truncate">Hotline</span>
-          </button>
-        </div>
-      </nav>
+      <div class="flex items-center gap-1.5 shrink-0">
+        <button
+          type="button"
+          onclick="quickFocusSearch()"
+          aria-label="Tìm kiếm nhanh"
+          class="w-11 h-11 rounded-xl flex items-center justify-center btn-subtle"
+        >
+          <svg class="w-4.5 h-4.5" style="width:18px;height:18px" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+        </button>
+        <button
+          type="button"
+          onclick="toggleTheme()"
+          aria-label="Chuyển đổi giao diện Sáng hoặc Tối"
+          class="w-11 h-11 rounded-xl flex items-center justify-center btn-subtle"
+        >
+          <span class="theme-icon-slot" aria-hidden="true"></span>
+        </button>
+      </div>
     </div>
   </header>
 
-  <!-- Main Content Area -->
-  <main class="max-w-6xl mx-auto px-4 sm:px-6 pt-5">
+  <!-- ==================== MAIN CONTENT AREA ==================== -->
+  <div class="lg:pl-64">
+    <main id="main-content" class="max-w-4xl mx-auto px-4 sm:px-6 pt-4 sm:pt-6 pb-28 lg:pb-12">
 
-    <!-- ==================== TAB 1: LỊCH TRỰC & CHECKLIST ==================== -->
-    <section id="tab-schedule" class="tab-panel space-y-5">
-      <!-- Stats & Progress Overview Card -->
-      <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 sm:p-5 border border-slate-200/80 dark:border-slate-800 shadow-sm">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <div class="grid grid-cols-3 gap-2.5 sm:gap-4 flex-1">
-            <div class="bg-slate-50 dark:bg-slate-800/60 rounded-xl p-3 border border-slate-200/60 dark:border-slate-700/50">
-              <div class="text-[11px] sm:text-xs font-medium text-slate-500 dark:text-slate-400">Tổng đầu việc</div>
-              <div id="statTotal" class="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white mt-0.5">33</div>
-            </div>
-            <div class="bg-amber-50/80 dark:bg-amber-950/30 rounded-xl p-3 border border-amber-200/60 dark:border-amber-800/40">
-              <div class="text-[11px] sm:text-xs font-medium text-amber-700 dark:text-amber-400">Đang xử lý</div>
-              <div id="statProgress" class="text-xl sm:text-2xl font-extrabold text-amber-600 dark:text-amber-400 mt-0.5">0</div>
-            </div>
-            <div class="bg-emerald-50/80 dark:bg-emerald-950/30 rounded-xl p-3 border border-emerald-200/60 dark:border-emerald-800/40">
-              <div class="text-[11px] sm:text-xs font-medium text-emerald-700 dark:text-emerald-400">Hoàn thành</div>
-              <div id="statDone" class="text-xl sm:text-2xl font-extrabold text-emerald-600 dark:text-emerald-400 mt-0.5">0</div>
-            </div>
+      <!-- =================================================================
+           TAB 1: LỊCH TRỰC & CA CỦA TÔI
+           ================================================================= -->
+      <section id="tab-schedule" class="panel-enter space-y-4">
+
+        <!-- Compact Header + Inline Status Strip -->
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+          <div>
+            <h2 class="text-lg sm:text-xl font-bold text-ink-primary tracking-tight">Lịch trình & Công việc</h2>
+            <p class="text-xs sm:text-sm text-ink-muted mt-0.5">
+              Đã ghim sẵn 2 ca phân công của <strong class="text-ink-body font-semibold">Lê Hoàng Bách</strong> · Bấm thẻ để mở checklist.
+            </p>
           </div>
 
-          <div class="flex items-center gap-2 sm:flex-col sm:items-end justify-between">
-            <div class="text-right">
-              <span class="text-xs font-medium text-slate-500 dark:text-slate-400">Tiến độ chung</span>
-              <div id="progressPercentText" class="text-lg font-extrabold text-vku-blue dark:text-blue-400">0%</div>
-            </div>
+          <div class="flex items-center gap-2 shrink-0 flex-wrap">
+            <span id="compactProgressText" class="text-xs font-medium px-2.5 py-1 rounded-lg surface-subtle text-ink-muted">
+              0/2 xong
+            </span>
             <button
+              id="resetBtn"
+              type="button"
               onclick="openResetModal()"
-              class="tactile-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold text-rose-600 dark:text-rose-400 bg-rose-50 hover:bg-rose-100 dark:bg-rose-950/40 dark:hover:bg-rose-900/50 border border-rose-200/70 dark:border-rose-800/50"
+              class="hidden text-xs font-semibold px-2.5 py-1 rounded-lg badge-alert min-h-[32px]"
             >
-              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
-              Reset tiến độ
+              Đặt lại
             </button>
           </div>
         </div>
 
-        <!-- Animated Progress Bar -->
-        <div class="mt-4 h-2.5 w-full bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
-          <div id="progressBarFill" class="progress-fill h-full bg-gradient-to-r from-vku-blue via-blue-500 to-emerald-500 rounded-full" style="width: 0%;"></div>
-        </div>
-      </div>
-
-      <!-- Search + Filters -->
-      <div class="space-y-3">
-        <!-- Search Input -->
-        <div class="relative">
-          <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
-          <input
-            id="searchInput"
-            type="text"
-            oninput="handleSearch(this.value)"
-            placeholder="Tìm nhanh theo phòng (VD: B202, eSTI, Tầng 3), sự kiện (ICPC, OlpAI, Sheraton)..."
-            class="w-full pl-10 pr-10 py-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-vku-blue/40 focus:border-vku-blue transition-all"
-          />
-          <button
-            id="clearSearchBtn"
-            onclick="clearSearch()"
-            class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 p-1"
-            aria-label="Xóa tìm kiếm"
-          >
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
-          </button>
-        </div>
-
-        <!-- Day Filter Pills -->
-        <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1" id="dayFilterContainer"></div>
-
-        <!-- Category Filter Pills -->
-        <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1" id="categoryFilterContainer"></div>
-      </div>
-
-      <!-- Schedule List Container -->
-      <div id="scheduleList" class="space-y-3"></div>
-    </section>
-
-    <!-- ==================== TAB 2: BẢN ĐỒ & PHÒNG THI ==================== -->
-    <section id="tab-map" class="tab-panel hidden space-y-5">
-      <!-- Campus Header Card -->
-      <div class="bg-gradient-to-br from-vku-blue to-blue-800 text-white rounded-2xl p-5 shadow-md">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-          <div>
-            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-white/20 backdrop-blur-sm mb-2">
-              470 Đường Trần Đại Nghĩa, Ngũ Hành Sơn, Đà Nẵng
-            </span>
-            <h2 class="text-lg sm:text-xl font-extrabold">Sơ đồ Khu vực & Phòng thi VKU</h2>
-            <p class="text-xs sm:text-sm text-blue-100 mt-1">
-              Nắm rõ 3 cổng ra vào và 7 khu vực trọng điểm để điều phối thí sinh & đoàn khách chính xác.
-            </p>
+        <!-- Personal Shift Summary Card: Lê Hoàng Bách -->
+        <div class="surface-card rounded-2xl p-4 space-y-3" style="border-color: var(--brand-border);">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center flex-wrap gap-2">
+              <span class="text-sm font-bold text-ink-primary">Ca trực của Lê Hoàng Bách</span>
+              <span class="text-[11px] font-semibold px-2 py-0.5 rounded-md badge-brand">Nhóm G · Hậu cần</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <a
+                href="https://docs.google.com/spreadsheets/d/1iGEr0MtaAIlsEuGVcXeCT6hnTAiGya8Q/edit?gid=651329494#gid=651329494"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="text-xs font-medium text-ink-muted hover:text-ink-primary underline underline-offset-2 px-1"
+              >
+                Sheet gốc
+              </a>
+              <button
+                id="myShiftsQuickToggle"
+                type="button"
+                onclick="toggleMyShiftsQuickFilter()"
+                class="px-3 py-1.5 rounded-xl text-xs font-semibold min-h-[34px] btn-brand"
+              >
+                Chỉ xem ca của tôi
+              </button>
+            </div>
           </div>
-        </div>
-        <!-- 3 Entrances -->
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 mt-4">
-          <div class="bg-white/10 backdrop-blur-sm rounded-xl p-3 border border-white/15">
-            <div class="text-[11px] uppercase tracking-wider text-amber-300 font-bold">Cổng Chính (Main)</div>
-            <div class="text-sm font-semibold mt-0.5">Đường Trần Đại Nghĩa</div>
-          </div>
-          <div class="bg-white/10 backdrop-blur-sm rounded-xl p-3 border border-white/15">
-            <div class="text-[11px] uppercase tracking-wider text-amber-300 font-bold">Cổng Bắc (North)</div>
-            <div class="text-sm font-semibold mt-0.5">Đường Nam Kỳ Khởi Nghĩa</div>
-          </div>
-          <div class="bg-white/10 backdrop-blur-sm rounded-xl p-3 border border-white/15">
-            <div class="text-[11px] uppercase tracking-wider text-amber-300 font-bold">Cổng Tây (West)</div>
-            <div class="text-sm font-semibold mt-0.5">Sát Khu V (Cổng KTX)</div>
-          </div>
-        </div>
-      </div>
 
-      <!-- Buildings Grid -->
-      <div id="mapGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
-    </section>
+          <div id="myShiftsSummaryGrid" class="grid grid-cols-1 md:grid-cols-2 gap-2.5"></div>
 
-    <!-- ==================== TAB 3: NỘI QUY & XỬ LÝ ==================== -->
-    <section id="tab-rules" class="tab-panel hidden space-y-4">
-      <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 sm:p-5 border border-slate-200/80 dark:border-slate-800 shadow-sm">
-        <h2 class="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white flex items-center gap-2">
-          <span class="w-2.5 h-2.5 rounded-full bg-vku-red"></span>
-          Quy tắc Xử lý Nhanh tại Hiện trường
-        </h2>
-        <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">
-          Áp dụng nghiêm ngặt cho toàn bộ đội ngũ hậu cần, giám thị và tình nguyện viên trong 5 ngày thi.
-        </p>
-      </div>
-
-      <div id="rulesGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
-    </section>
-
-    <!-- ==================== TAB 4: HOTLINE KHẨN CẤP ==================== -->
-    <section id="tab-hotline" class="tab-panel hidden space-y-5">
-      <div class="bg-rose-50 dark:bg-rose-950/30 border border-rose-200 dark:border-rose-800/60 rounded-2xl p-4 sm:p-5 flex items-start gap-3">
-        <div class="w-10 h-10 rounded-xl bg-vku-red text-white flex items-center justify-center shrink-0 shadow-sm">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
-        </div>
-        <div>
-          <h2 class="text-sm sm:text-base font-extrabold text-rose-900 dark:text-rose-200">Đầu mối Liên hệ Khẩn cấp BTC</h2>
-          <p class="text-xs sm:text-sm text-rose-700 dark:text-rose-300 mt-0.5">
-            Bấm <strong>Gọi ngay</strong> để quay số trực tiếp trên điện thoại hoặc <strong>Copy SĐT</strong> để chia sẻ nhanh qua Zalo/nhóm trực.
+          <p class="text-[11px] sm:text-xs text-ink-muted leading-relaxed pt-0.5">
+            <strong class="text-ink-body">Lưu ý đối chiếu:</strong> Trong <em>DS TNV</em> bạn có đăng ký thêm ca sáng T4 (09/12, 07:30–09:15), nhưng bảng <em>Phân công TNV</em> chính thức hiện xếp bạn ở <strong>Ca 7 (chiều T3)</strong> và <strong>Ca 27 (chiều T6)</strong>. Nếu cần đổi hoặc bổ sung, bấm nút sao ở thẻ lịch bên dưới.
           </p>
         </div>
+
+        <!-- Search + Filters -->
+        <div class="surface-card rounded-2xl p-3 sm:p-4 space-y-3">
+          <!-- Search input -->
+          <div class="relative">
+            <label for="searchInput" class="sr-only">Tìm theo phòng, sự kiện hoặc công việc</label>
+            <svg class="w-4 h-4 text-ink-muted absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+            <input
+              id="searchInput"
+              type="search"
+              oninput="handleSearch(this.value)"
+              placeholder="Tìm phòng (B208, D2.301, eSTI), nội dung (ICPC, OlpAI, ăn trưa, xe)..."
+              class="w-full pl-10 pr-10 py-2.5 rounded-xl text-sm surface-subtle text-ink-primary placeholder:text-[var(--ink-muted)] focus:bg-[var(--bg-surface)] transition-colors"
+            />
+            <button
+              id="clearSearchBtn"
+              type="button"
+              onclick="clearSearch()"
+              aria-label="Xóa từ khóa tìm kiếm"
+              class="hidden absolute right-2 top-1/2 -translate-y-1/2 w-8 h-8 rounded-lg flex items-center justify-center text-ink-muted hover:text-ink-primary"
+            >
+              <svg class="w-4 h-4" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+            </button>
+          </div>
+
+          <!-- Day Filter Row -->
+          <div class="flex items-center gap-2 overflow-x-auto sm:flex-wrap no-scrollbar pb-0.5" id="dayFilterContainer" role="group" aria-label="Lọc theo ngày"></div>
+
+          <!-- Category + My Shifts Filter Row -->
+          <div class="flex items-center gap-2 overflow-x-auto sm:flex-wrap no-scrollbar pb-0.5" id="categoryFilterContainer" role="group" aria-label="Lọc theo mảng công việc"></div>
+        </div>
+
+        <!-- Grouped Schedule List -->
+        <div id="scheduleList" class="space-y-6"></div>
+      </section>
+
+      <!-- =================================================================
+           TAB 2: BẢN ĐỒ KHUÔN VIÊN & MẶT BẰNG PHÒNG THI
+           ================================================================= -->
+      <section id="tab-map" class="hidden panel-enter space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+          <div>
+            <h2 class="text-lg sm:text-xl font-bold text-ink-primary tracking-tight">Bản đồ VKU & Phòng thi</h2>
+            <p class="text-xs sm:text-sm text-ink-muted mt-0.5">
+              470 Trần Đại Nghĩa, P. Ngũ Hành Sơn, Đà Nẵng · Bấm tòa nhà trên sơ đồ để xem nhanh.
+            </p>
+          </div>
+          <a
+            href="https://maps.google.com/?q=470+Tran+Dai+Nghia,+Ngu+Hanh+Son,+Da+Nang"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold btn-subtle self-start sm:self-auto min-h-[38px]"
+          >
+            <svg class="w-4 h-4 shrink-0" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a2 2 0 01-2.828 0l-4.243-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+            Mở Google Maps
+          </a>
+        </div>
+
+        <!-- Quick Room Lookup -->
+        <div class="surface-card rounded-2xl p-3.5 sm:p-4 space-y-3">
+          <div class="relative">
+            <label for="roomSearchInput" class="sr-only">Tra nhanh mã phòng hoặc địa điểm</label>
+            <svg class="w-4 h-4 text-ink-muted absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+            <input
+              id="roomSearchInput"
+              type="search"
+              oninput="handleRoomSearch(this.value)"
+              placeholder="Tra nhanh mã phòng: VD B204, B208, D2.103, D2.301, C105, K3.1..."
+              class="w-full pl-10 pr-4 py-2.5 rounded-xl text-sm surface-subtle text-ink-primary placeholder:text-[var(--ink-muted)] focus:bg-[var(--bg-surface)] transition-colors"
+            />
+          </div>
+          <div id="roomSearchResult" class="hidden"></div>
+        </div>
+
+        <!-- Interactive Campus Map (based directly on PDF p.13) -->
+        <div class="surface-card rounded-2xl p-4 sm:p-5 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 class="text-sm sm:text-base font-bold text-ink-primary">Sơ đồ tổng thể khuôn viên VKU</h3>
+              <p class="text-xs text-ink-muted">Chạm vào từng khu (F, eSTI, K, B, D2, C) để xem chức năng & lịch dùng.</p>
+            </div>
+            <div class="flex items-center gap-3 text-[11px] font-medium text-ink-muted">
+              <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm" style="background: var(--brand);"></span>Khu thi / Lễ</span>
+              <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm" style="background: var(--warn-border);"></span>Bãi giữ xe (P)</span>
+            </div>
+          </div>
+
+          <div class="w-full overflow-x-auto rounded-xl surface-subtle p-2 sm:p-3">
+            <svg
+              viewBox="0 0 760 440"
+              class="w-full h-auto min-w-[560px] select-none"
+              role="img"
+              aria-label="Sơ đồ tổng thể khuôn viên Trường Đại học CNTT và Truyền thông Việt - Hàn (VKU)"
+            >
+              <!-- Campus outer ground -->
+              <rect x="16" y="42" width="668" height="330" rx="14" fill="var(--bg-surface)" stroke="var(--border-strong)" stroke-width="1.5"/>
+
+              <!-- Left Dormitory & Sports zone -->
+              <rect x="26" y="52" width="138" height="310" rx="8" fill="var(--bg-subtle)" opacity="0.7"/>
+              <text x="95" y="138" text-anchor="middle" font-size="11" font-weight="600" fill="var(--ink-muted)">Ký túc xá</text>
+              <text x="95" y="290" text-anchor="middle" font-size="11" font-weight="600" fill="var(--ink-muted)">Sân bóng đá</text>
+              <text x="95" y="305" text-anchor="middle" font-size="10" fill="var(--ink-muted)">& Khu thể thao</text>
+
+              <!-- Central vertical walkway + Fountain -->
+              <line x1="352" y1="150" x2="352" y2="372" stroke="var(--border-strong)" stroke-width="2" stroke-dasharray="5 5"/>
+              <circle cx="352" cy="252" r="18" fill="var(--brand-soft)" stroke="var(--brand-border)" stroke-width="1.5"/>
+              <text x="352" y="256" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--brand-soft-ink)">Đài nước</text>
+
+              <!-- Right VKU Stadium -->
+              <rect x="526" y="52" width="148" height="310" rx="8" fill="var(--bg-subtle)" opacity="0.7"/>
+              <text x="600" y="176" text-anchor="middle" font-size="16" font-weight="800" letter-spacing="3" fill="var(--ink-muted)">VKU</text>
+              <rect x="546" y="192" width="108" height="68" rx="30" fill="none" stroke="var(--border-strong)" stroke-width="1.5"/>
+              <text x="600" y="230" text-anchor="middle" font-size="10.5" font-weight="600" fill="var(--ink-muted)">Sân vận động</text>
+
+              <!-- Parking zones (P) -->
+              <rect x="86" y="376" width="218" height="20" rx="5" fill="var(--warn-bg)" stroke="var(--warn-border)"/>
+              <text x="195" y="390" text-anchor="middle" font-size="10.5" font-weight="600" fill="var(--warn-ink)">Nhà xe / Parking (Trái)</text>
+
+              <rect x="400" y="376" width="218" height="20" rx="5" fill="var(--warn-bg)" stroke="var(--warn-border)"/>
+              <text x="509" y="390" text-anchor="middle" font-size="10.5" font-weight="600" fill="var(--warn-ink)">Nhà xe / Parking (Phải)</text>
+
+              <rect x="190" y="182" width="38" height="72" rx="6" fill="var(--warn-bg)" stroke="var(--warn-border)"/>
+              <text x="209" y="222" text-anchor="middle" font-size="11" font-weight="700" fill="var(--warn-ink)">P</text>
+
+              <rect x="480" y="180" width="32" height="58" rx="6" fill="var(--warn-bg)" stroke="var(--warn-border)"/>
+              <text x="496" y="213" text-anchor="middle" font-size="11" font-weight="700" fill="var(--warn-ink)">P</text>
+
+              <!-- Non-exam reference blocks A & E -->
+              <rect x="242" y="182" width="60" height="72" rx="8" fill="var(--bg-subtle)" stroke="var(--border-strong)"/>
+              <text x="272" y="222" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ink-muted)">Khu A</text>
+
+              <rect x="402" y="274" width="68" height="82" rx="8" fill="var(--bg-subtle)" stroke="var(--border-strong)"/>
+              <text x="436" y="319" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ink-muted)">Khu E</text>
+
+              <!-- INTERACTIVE BUILDING: eSTI -->
+              <g class="map-building" data-zone="esti" tabindex="0" role="button" aria-label="Viện eSTI — Khu Check-in chính" onclick="selectMapZone('esti')" onkeydown="if(event.key==='Enter'||event.key===' ')selectMapZone('esti')">
+                <rect class="bldg-outline" x="190" y="62" width="112" height="96" rx="10" fill="var(--brand-soft)" stroke="var(--brand)" stroke-width="1.8"/>
+                <text x="246" y="103" text-anchor="middle" font-size="13" font-weight="800" fill="var(--brand-soft-ink)">Viện eSTI</text>
+                <text x="246" y="121" text-anchor="middle" font-size="10.5" font-weight="600" fill="var(--ink-body)">Check-in đoàn</text>
+                <text x="246" y="136" text-anchor="middle" font-size="10" fill="var(--ink-muted)">Họp giám thị</text>
+              </g>
+
+              <!-- INTERACTIVE BUILDING: Hội trường K & K3.1 -->
+              <g class="map-building" data-zone="hallk" tabindex="0" role="button" aria-label="Hội trường K và Phòng K3.1" onclick="selectMapZone('hallk')" onkeydown="if(event.key==='Enter'||event.key===' ')selectMapZone('hallk')">
+                <rect class="bldg-outline" x="310" y="62" width="84" height="96" rx="10" fill="var(--brand-soft)" stroke="var(--brand)" stroke-width="1.8"/>
+                <text x="352" y="95" text-anchor="middle" font-size="11" font-weight="800" fill="var(--brand-soft-ink)">Hội trường K</text>
+                <text x="352" y="111" text-anchor="middle" font-size="9.5" fill="var(--ink-body)">(Round Hall)</text>
+                <line x1="322" y1="124" x2="382" y2="124" stroke="var(--brand-border)"/>
+                <text x="352" y="142" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--brand-soft-ink)">K3.1 · BTC</text>
+              </g>
+
+              <!-- INTERACTIVE BUILDING: Khu F - Student Center -->
+              <g class="map-building" data-zone="zonef" tabindex="0" role="button" aria-label="Trung tâm Sinh viên Khu F" onclick="selectMapZone('zonef')" onkeydown="if(event.key==='Enter'||event.key===' ')selectMapZone('zonef')">
+                <rect class="bldg-outline" x="404" y="62" width="110" height="96" rx="10" fill="var(--brand)" stroke="var(--brand)" stroke-width="1.8"/>
+                <text x="459" y="95" text-anchor="middle" font-size="13" font-weight="800" fill="var(--brand-on)">Khu F · TTSV</text>
+                <text x="459" y="113" text-anchor="middle" font-size="10" font-weight="600" fill="var(--brand-on)" opacity="0.92">Ballroom & Thi ICPC</text>
+                <text x="459" y="129" text-anchor="middle" font-size="9.5" fill="var(--brand-on)" opacity="0.86">OlpAI · Siêu Cúp</text>
+                <text x="459" y="144" text-anchor="middle" font-size="9" fill="var(--brand-on)" opacity="0.8">T1 Ăn trưa · T2 Fair</text>
+              </g>
+
+              <!-- INTERACTIVE BUILDING: Khu D2 (and D1) -->
+              <g class="map-building" data-zone="zoned2" tabindex="0" role="button" aria-label="Giảng đường K.D2" onclick="selectMapZone('zoned2')" onkeydown="if(event.key==='Enter'||event.key===' ')selectMapZone('zoned2')">
+                <rect class="bldg-outline" x="400" y="176" width="74" height="82" rx="10" fill="var(--brand-soft)" stroke="var(--brand)" stroke-width="1.8"/>
+                <text x="437" y="205" text-anchor="middle" font-size="12.5" font-weight="800" fill="var(--brand-soft-ink)">K.D2</text>
+                <text x="437" y="222" text-anchor="middle" font-size="9.5" font-weight="600" fill="var(--ink-body)">KC · HSGS</text>
+                <text x="437" y="237" text-anchor="middle" font-size="8.8" fill="var(--ink-muted)">PMNM · Procon</text>
+              </g>
+
+              <!-- INTERACTIVE BUILDING: Khu B -->
+              <g class="map-building" data-zone="zoneb" tabindex="0" role="button" aria-label="Giảng đường K.B Tầng 2" onclick="selectMapZone('zoneb')" onkeydown="if(event.key==='Enter'||event.key===' ')selectMapZone('zoneb')">
+                <rect class="bldg-outline" x="238" y="274" width="66" height="82" rx="10" fill="var(--brand-soft)" stroke="var(--brand)" stroke-width="1.8"/>
+                <text x="271" y="304" text-anchor="middle" font-size="12.5" font-weight="800" fill="var(--brand-soft-ink)">K.B</text>
+                <text x="271" y="321" text-anchor="middle" font-size="9.5" font-weight="600" fill="var(--ink-body)">Tầng 2</text>
+                <text x="271" y="336" text-anchor="middle" font-size="8.8" fill="var(--ink-muted)">Chuyên · VOI</text>
+              </g>
+
+              <!-- INTERACTIVE BUILDING: Khu C -->
+              <g class="map-building" data-zone="zonec" tabindex="0" role="button" aria-label="Giảng đường K.C" onclick="selectMapZone('zonec')" onkeydown="if(event.key==='Enter'||event.key===' ')selectMapZone('zonec')">
+                <rect class="bldg-outline" x="188" y="274" width="44" height="82" rx="10" fill="var(--brand-soft)" stroke="var(--brand)" stroke-width="1.8"/>
+                <text x="210" y="311" text-anchor="middle" font-size="12.5" font-weight="800" fill="var(--brand-soft-ink)">K.C</text>
+                <text x="210" y="327" text-anchor="middle" font-size="8.8" fill="var(--ink-muted)">C105-6</text>
+              </g>
+
+              <!-- 3 ENTRANCES -->
+              <!-- West Entrance (Top) -->
+              <rect x="268" y="8" width="168" height="26" rx="13" fill="var(--bg-surface)" stroke="var(--border-strong)"/>
+              <text x="352" y="25" text-anchor="middle" font-size="11" font-weight="700" fill="var(--ink-primary)">Cổng Tây · Sát Khu V (KTX)</text>
+
+              <!-- Main Entrance (Bottom) -->
+              <polygon points="318,372 386,372 374,394 330,394" fill="var(--brand)"/>
+              <text x="352" y="416" text-anchor="middle" font-size="12" font-weight="800" fill="var(--ink-primary)">CỔNG CHÍNH · Đường Trần Đại Nghĩa (470)</text>
+              <text x="352" y="432" text-anchor="middle" font-size="10.5" fill="var(--ink-muted)">Đi thẳng gặp Đài nước · Trái: C, B, eSTI · Thẳng: Hội trường K · Phải: D2, Khu F</text>
+
+              <!-- North Entrance (Right) -->
+              <g transform="translate(722, 207) rotate(90)">
+                <rect x="-86" y="-14" width="172" height="26" rx="13" fill="var(--bg-surface)" stroke="var(--border-strong)"/>
+                <text x="0" y="3" text-anchor="middle" font-size="11" font-weight="700" fill="var(--ink-primary)">Cổng Bắc · Nam Kỳ Khởi Nghĩa</text>
+              </g>
+            </svg>
+          </div>
+
+          <!-- Selected Building Spotlight Card -->
+          <div id="selectedZoneDetail" class="rounded-xl p-4 surface-subtle"></div>
+        </div>
+
+        <!-- Detailed Room Floor Plans (from PDF p.16 & p.17!) -->
+        <div class="surface-card rounded-2xl p-4 sm:p-5 space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <h3 class="text-sm sm:text-base font-bold text-ink-primary">Mặt bằng chi tiết phòng thi & WC</h3>
+              <p class="text-xs text-ink-muted">Rất hữu ích khi thí sinh hỏi đường đến đúng phòng hoặc nhà vệ sinh gần nhất.</p>
+            </div>
+            <div class="flex items-center gap-1.5 surface-subtle p-1 rounded-xl self-start" role="tablist" aria-label="Chọn mặt bằng tòa nhà">
+              <button type="button" data-floor="kb" onclick="switchFloorPlan('kb')" class="floor-tab-btn px-3 py-1.5 rounded-lg text-xs font-semibold min-h-[34px]">Khu K.B (T2)</button>
+              <button type="button" data-floor="kd2" onclick="switchFloorPlan('kd2')" class="floor-tab-btn px-3 py-1.5 rounded-lg text-xs font-semibold min-h-[34px]">Khu K.D2 (T1)</button>
+              <button type="button" data-floor="kf" onclick="switchFloorPlan('kf')" class="floor-tab-btn px-3 py-1.5 rounded-lg text-xs font-semibold min-h-[34px]">Khu F (T3)</button>
+            </div>
+          </div>
+
+          <!-- Floor Plan Container -->
+          <div id="floorPlanContainer"></div>
+        </div>
+
+        <!-- All 6 Key Zones Summary Grid -->
+        <div>
+          <h3 class="text-sm font-bold text-ink-primary mb-3">Danh sách 6 khu vực trọng điểm</h3>
+          <div id="mapGrid" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           TAB 3: TRA CỨU NHANH, CHECK-IN & NỘI QUY
+           ================================================================= -->
+      <section id="tab-guide" class="hidden panel-enter space-y-5">
+        <div>
+          <h2 class="text-lg sm:text-xl font-bold text-ink-primary tracking-tight">Tra cứu nhanh & Nội quy</h2>
+          <p class="text-xs sm:text-sm text-ink-muted mt-0.5">
+            Tóm gọn những điều tình nguyện viên cần thuộc và thường xuyên được thí sinh, trưởng đoàn hỏi.
+          </p>
+        </div>
+
+        <!-- Quick Event Scale Strip -->
+        <div class="grid grid-cols-3 gap-2.5 sm:gap-3">
+          <div class="surface-card rounded-2xl p-3.5 text-center">
+            <div class="font-mono text-lg sm:text-xl font-bold text-ink-primary">678</div>
+            <div class="text-[11px] sm:text-xs text-ink-muted mt-0.5">Thí sinh OLP · 83 trường</div>
+          </div>
+          <div class="surface-card rounded-2xl p-3.5 text-center">
+            <div class="font-mono text-lg sm:text-xl font-bold text-ink-primary">135</div>
+            <div class="text-[11px] sm:text-xs text-ink-muted mt-0.5">Đội ICPC · 405 thí sinh</div>
+          </div>
+          <div class="surface-card rounded-2xl p-3.5 text-center">
+            <div class="font-mono text-lg sm:text-xl font-bold text-ink-primary">63</div>
+            <div class="text-[11px] sm:text-xs text-ink-muted mt-0.5">Đội OlpAI · 188 SV</div>
+          </div>
+        </div>
+
+        <!-- 1. 5 Field Rules -->
+        <div class="space-y-3">
+          <h3 class="text-sm font-bold uppercase tracking-wider text-ink-muted">1. Quy tắc xử lý tại phòng thi</h3>
+          <div id="rulesGrid" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+        </div>
+
+        <!-- 2. Check-in & Fee Cheat Sheet (from Điều 4 & Điều 6 PDF) -->
+        <div class="surface-card rounded-2xl p-4 sm:p-5 space-y-4">
+          <div class="flex items-start justify-between gap-3">
+            <div>
+              <h3 class="text-sm sm:text-base font-bold text-ink-primary">2. Thủ tục Check-in & Lệ phí (Viện eSTI)</h3>
+              <p class="text-xs text-ink-muted mt-0.5">Dùng khi trực bàn đón tiếp chiều T2 (07/12) & chiều T3 (08/12).</p>
+            </div>
+            <span class="shrink-0 text-[11px] font-semibold px-2.5 py-1 rounded-lg badge-brand">Điều 4 & 6</span>
+          </div>
+
+          <ul class="space-y-2 text-xs sm:text-sm text-ink-body">
+            <li class="flex items-start gap-2">
+              <span class="w-1.5 h-1.5 rounded-full mt-2 shrink-0" style="background: var(--brand);"></span>
+              <span><strong>Hồ sơ bắt buộc:</strong> Danh sách chính thức xuất từ cổng <strong class="font-mono">olp.vn</strong>, có <strong>ký tên & đóng dấu đỏ của trường</strong>, nộp trước ngày khai mạc 1 ngày. Không nhận đăng ký ngoài cổng.</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <span class="w-1.5 h-1.5 rounded-full mt-2 shrink-0" style="background: var(--brand);"></span>
+              <span><strong>Đã bao gồm trong lệ phí:</strong> Áo thi đấu, chứng nhận tham dự, bữa trưa tập trung & tiệc liên hoan bế mạc. Các đoàn tự túc ăn ở và di chuyển ngoài hoạt động chung.</span>
+            </li>
+          </ul>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <div class="rounded-xl p-3 surface-subtle flex items-center justify-between gap-2">
+              <span class="text-xs sm:text-sm font-medium text-ink-body">ICPC Asia (Đội Việt Nam)</span>
+              <span class="font-mono text-xs sm:text-sm font-bold text-ink-primary shrink-0">2.000.000đ / đội</span>
+            </div>
+            <div class="rounded-xl p-3 surface-subtle flex items-center justify-between gap-2">
+              <span class="text-xs sm:text-sm font-medium text-ink-body">ICPC Asia (Đội Quốc tế)</span>
+              <span class="font-mono text-xs sm:text-sm font-bold text-ink-primary shrink-0">200 USD / đội</span>
+            </div>
+            <div class="rounded-xl p-3 surface-subtle flex items-center justify-between gap-3">
+              <div>
+                <div class="text-xs sm:text-sm font-medium text-ink-body">OLP cá nhân & PMNM</div>
+                <div class="text-[11px] text-ink-muted">Siêu Cúp, Chuyên Tin, Không Chuyên</div>
+              </div>
+              <span class="font-mono text-xs sm:text-sm font-bold text-ink-primary shrink-0">700.000đ / SV</span>
+            </div>
+            <div class="rounded-xl p-3 surface-subtle flex items-center justify-between gap-2">
+              <span class="text-xs sm:text-sm font-medium text-ink-body">PROCON Vietnam</span>
+              <span class="font-mono text-xs sm:text-sm font-bold text-ink-primary shrink-0">1.100.000đ / đội</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. Contest Divisions Cheat Sheet (from Điều 2 & Điều 3 PDF) -->
+        <div class="space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <h3 class="text-sm font-bold uppercase tracking-wider text-ink-muted">3. Tra nhanh các khối thi</h3>
+            <span class="text-xs text-ink-muted">Trả lời thí sinh & HLV</span>
+          </div>
+          <div id="divisionsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           TAB 4: LIÊN HỆ BTC & HOTLINE
+           ================================================================= -->
+      <section id="tab-hotline" class="hidden panel-enter space-y-5">
+        <div>
+          <h2 class="text-lg sm:text-xl font-bold text-ink-primary tracking-tight">Đầu mối Liên hệ BTC</h2>
+          <p class="text-xs sm:text-sm text-ink-muted mt-0.5">
+            Chạm <strong>Gọi ngay</strong> trên điện thoại hoặc <strong>Copy</strong> để gửi nhanh vào nhóm Zalo.
+          </p>
+        </div>
+
+        <div id="hotlineContainer" class="space-y-5"></div>
+
+        <!-- Official VKU & Websites Card -->
+        <div class="surface-card rounded-2xl p-4 sm:p-5 space-y-3">
+          <h3 class="text-sm font-bold text-ink-primary">Thông tin Trường VKU & Kênh chính thức</h3>
+          <div class="text-xs sm:text-sm text-ink-body space-y-1.5">
+            <p><strong>Địa chỉ:</strong> Khu đô thị ĐH Đà Nẵng, 470 Đường Trần Đại Nghĩa, P. Ngũ Hành Sơn, TP. Đà Nẵng</p>
+            <p><strong>Điện thoại VKU:</strong> <a href="tel:02363667117" class="font-mono font-semibold underline" style="color: var(--brand);">0236 366 7117</a> · <strong>Email:</strong> <span class="font-mono">info@vku.udn.vn</span></p>
+            <p class="text-xs text-ink-muted">Danh sách vị trí máy thi, phòng thi & thông báo thay đổi mới nhất luôn cập nhật trên cổng chính thức.</p>
+          </div>
+          <div class="flex flex-wrap gap-2 pt-1">
+            <a href="https://www.olp.vn" target="_blank" rel="noopener noreferrer" class="btn-brand px-3.5 py-2 rounded-xl text-xs font-semibold inline-flex items-center gap-1.5 min-h-[38px]">
+              www.olp.vn
+            </a>
+            <a href="https://vku.udn.vn" target="_blank" rel="noopener noreferrer" class="btn-subtle px-3.5 py-2 rounded-xl text-xs font-semibold inline-flex items-center gap-1.5 min-h-[38px]">
+              vku.udn.vn
+            </a>
+            <a href="https://icpc.global" target="_blank" rel="noopener noreferrer" class="btn-subtle px-3.5 py-2 rounded-xl text-xs font-semibold inline-flex items-center gap-1.5 min-h-[38px]">
+              icpc.global
+            </a>
+            <button type="button" onclick="copyText('470 Trần Đại Nghĩa, Ngũ Hành Sơn, Đà Nẵng', 'địa chỉ VKU')" class="btn-subtle px-3.5 py-2 rounded-xl text-xs font-semibold inline-flex items-center gap-1.5 min-h-[38px]">
+              Copy địa chỉ
+            </button>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- ==================== MOBILE BOTTOM NAVIGATION (< lg) ==================== -->
+  <nav
+    aria-label="Điều hướng dưới"
+    class="lg:hidden fixed bottom-0 inset-x-0 z-30 border-t backdrop-blur-md bottom-nav-safe"
+    style="background-color: color-mix(in srgb, var(--bg-surface) 95%, transparent); border-color: var(--border-subtle);"
+  >
+    <div class="max-w-lg mx-auto grid grid-cols-4 px-2 pt-1.5 gap-1">
+      <button type="button" data-nav="schedule" onclick="switchTab('schedule')" class="mobile-nav-item flex flex-col items-center justify-center py-1.5 rounded-xl text-[11px] font-semibold min-h-[48px] transition-colors">
+        <svg class="w-5 h-5 mb-0.5" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+        <span>Lịch trực</span>
+      </button>
+      <button type="button" data-nav="map" onclick="switchTab('map')" class="mobile-nav-item flex flex-col items-center justify-center py-1.5 rounded-xl text-[11px] font-semibold min-h-[48px] transition-colors">
+        <svg class="w-5 h-5 mb-0.5" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a2 2 0 01-2.828 0l-4.243-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+        <span>Bản đồ</span>
+      </button>
+      <button type="button" data-nav="guide" onclick="switchTab('guide')" class="mobile-nav-item flex flex-col items-center justify-center py-1.5 rounded-xl text-[11px] font-semibold min-h-[48px] transition-colors">
+        <svg class="w-5 h-5 mb-0.5" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+        <span>Tra cứu</span>
+      </button>
+      <button type="button" data-nav="hotline" onclick="switchTab('hotline')" class="mobile-nav-item flex flex-col items-center justify-center py-1.5 rounded-xl text-[11px] font-semibold min-h-[48px] transition-colors">
+        <svg class="w-5 h-5 mb-0.5" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+        <span>Liên hệ</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ==================== RESET MODAL ==================== -->
+  <div id="resetModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="resetModalTitle">
+    <div onclick="closeResetModal()" class="absolute inset-0 bg-black/45 backdrop-blur-[2px]"></div>
+    <div class="relative z-10 w-full max-w-sm surface-card rounded-2xl p-5 space-y-4" style="box-shadow: var(--shadow-float);">
+      <div>
+        <h3 id="resetModalTitle" class="text-base font-bold text-ink-primary">Đặt lại tiến độ?</h3>
+        <p class="text-sm text-ink-muted mt-1">
+          Toàn bộ trạng thái hoàn thành và dấu tích checklist sẽ quay về ban đầu. Các ca bạn đã <strong>ghim</strong> vẫn được giữ nguyên.
+        </p>
       </div>
-
-      <div id="hotlineContainer" class="space-y-5"></div>
-    </section>
-
-  </main>
-
-  <!-- Custom Reset Confirmation Modal (No native confirm()) -->
-  <div id="resetModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4">
-    <div onclick="closeResetModal()" class="modal-backdrop absolute inset-0 bg-slate-900/50 backdrop-blur-xs opacity-0" id="resetModalBackdrop"></div>
-    <div id="resetModalPanel" class="modal-panel relative z-10 w-full max-w-sm bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200 dark:border-slate-800 shadow-2xl scale-95 opacity-0">
-      <div class="w-11 h-11 rounded-xl bg-rose-100 dark:bg-rose-950/60 text-rose-600 dark:text-rose-400 flex items-center justify-center mb-3">
-        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
-      </div>
-      <h3 class="text-base font-extrabold text-slate-900 dark:text-white">Đặt lại toàn bộ tiến độ?</h3>
-      <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">
-        Tất cả trạng thái công việc và các mục checklist đã đánh dấu sẽ quay về trạng thái "Chưa làm".
-      </p>
-      <div class="mt-5 flex items-center justify-end gap-2.5">
-        <button onclick="closeResetModal()" class="tactile-btn px-4 py-2 rounded-xl text-sm font-semibold bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200">
-          Hủy bỏ
-        </button>
-        <button onclick="confirmResetProgress()" class="tactile-btn px-4 py-2 rounded-xl text-sm font-semibold bg-vku-red hover:bg-rose-700 text-white shadow-sm">
-          Xác nhận Reset
-        </button>
+      <div class="flex items-center justify-end gap-2">
+        <button type="button" onclick="closeResetModal()" class="btn-subtle px-4 py-2 rounded-xl text-sm font-semibold min-h-[40px]">Hủy</button>
+        <button type="button" onclick="confirmResetProgress()" class="px-4 py-2 rounded-xl text-sm font-semibold min-h-[40px]" style="background-color: var(--alert-ink); color: #FFFFFF;">Đặt lại</button>
       </div>
     </div>
   </div>
 
-  <!-- Toast Notification -->
-  <div id="toast" class="toast-container fixed bottom-5 left-1/2 -translate-x-1/2 z-50 flex items-center gap-2.5 px-4 py-3 rounded-2xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 shadow-xl text-sm font-semibold max-w-[92vw]">
-    <span id="toastIcon" class="text-emerald-400 dark:text-emerald-600 shrink-0">
-      <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
-    </span>
-    <span id="toastMessage" class="truncate">Đã cập nhật!</span>
+  <!-- ==================== TOAST ==================== -->
+  <div id="toast" role="status" aria-live="polite" class="toast-box fixed bottom-20 lg:bottom-6 left-1/2 z-50 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold max-w-[90vw] truncate">
+    Đã cập nhật
   </div>
 
   <script>
     // =========================================================================
-    // 1. DATA DEFINITIONS (100% ACCURATE FROM CAM NANG OLP_ICPC 2026)
+    // 1. VERIFIED DATA FROM "Camnang OLP_ICPC 2026.pdf" (40 pages)
     // =========================================================================
     const DAYS = [
-      { id: 'ALL', label: 'Tất cả' },
-      { id: 'T2', label: 'T2 (07/12)' },
-      { id: 'T3', label: 'T3 (08/12)' },
-      { id: 'T4', label: 'T4 (09/12)' },
-      { id: 'T5', label: 'T5 (10/12)' },
-      { id: 'T6', label: 'T6 (11/12)' }
+      { id: 'ALL', short: 'Tất cả', full: 'Cả 5 ngày (07–11/12)', summary: '' },
+      { id: 'T2', short: 'T2 · 07/12', full: 'Thứ Hai, 07/12/2026', summary: 'Khai mạc ICPC Camp · Pre-VOI 1 · Check-in OlpAI' },
+      { id: 'T3', short: 'T3 · 08/12', full: 'Thứ Ba, 08/12/2026', summary: 'Chung kết OlpAI · Pre-VOI 2 · Cao điểm Check-in OLP & ICPC' },
+      { id: 'T4', short: 'T4 · 09/12', full: 'Thứ Tư, 09/12/2026', summary: 'Khai mạc chung · Trao giải OlpAI · Thi cá nhân OLP' },
+      { id: 'T5', short: 'T5 · 10/12', full: 'Thứ Năm, 10/12/2026', summary: 'PROCON · Hackathon PMNM · Khai mạc & Thử máy ICPC' },
+      { id: 'T6', short: 'T6 · 11/12', full: 'Thứ Sáu, 11/12/2026', summary: 'Thi chính thức ICPC Asia Danang · Hội An · Lễ Bế mạc' }
     ];
 
     const CATEGORIES = [
       'Tất cả',
+      'Ca của tôi',
       'Check-in & Vật phẩm',
       'Khánh tiết & Lễ',
       'Phòng thi & Giám sát',
@@ -435,611 +895,724 @@
       'Điều phối xe'
     ];
 
-    const CATEGORY_STYLES = {
-      'Check-in & Vật phẩm': 'bg-indigo-50 text-indigo-700 border-indigo-200 dark:bg-indigo-950/50 dark:text-indigo-300 dark:border-indigo-800/60',
-      'Khánh tiết & Lễ': 'bg-purple-50 text-purple-700 border-purple-200 dark:bg-purple-950/50 dark:text-purple-300 dark:border-purple-800/60',
-      'Phòng thi & Giám sát': 'bg-blue-50 text-vku-blue border-blue-200 dark:bg-blue-950/50 dark:text-blue-300 dark:border-blue-800/60',
-      'Ăn uống & Tiệc': 'bg-amber-50 text-amber-800 border-amber-200 dark:bg-amber-950/50 dark:text-amber-300 dark:border-amber-800/60',
-      'Điều phối xe': 'bg-teal-50 text-teal-700 border-teal-200 dark:bg-teal-950/50 dark:text-teal-300 dark:border-teal-800/60'
-    };
-
     const SCHEDULE_DATA = [
       // Thứ 2 (07/12)
       {
-        id: 1, day: 'T2', dateLabel: 'Thứ 2 (07/12)', time: '07:00 - 08:30',
+        id: 1, day: 'T2', time: '07:00 – 08:30',
         title: 'Lễ Khai mạc ICPC Training Camp 2026 (THPT)',
         location: 'Hội trường K', category: 'Khánh tiết & Lễ', peak: false,
         checklist: [
-          'Đón tiếp đại biểu từ 07:00',
-          'Ổn định chỗ ngồi',
-          'Hỗ trợ trao thưởng ICPC miền Bắc-Trung-Nam & National HSGS'
+          'Đón tiếp đại biểu & ổn định chỗ ngồi từ 07:00',
+          '07:05 Khai mạc · 07:15 Trao thưởng ICPC miền Bắc–Trung–Nam & National HSGS',
+          '07:20 Giới thiệu ICPC Camp · 07:30 Phát biểu Hội đồng chuyên môn'
         ]
       },
       {
-        id: 2, day: 'T2', dateLabel: 'Thứ 2 (07/12)', time: '07:30 - 12:00',
-        title: 'Thi Pre-VOI (THPT - Ngày 1)',
-        location: 'Khu K.B (B202, B203, B205-B209)', category: 'Phòng thi & Giám sát', peak: false,
+        id: 2, day: 'T2', time: '07:30 – 12:00',
+        title: 'Thi Pre-VOI (THPT – Ngày 1)',
+        location: 'Khu K.B (B202, B203, B205–B209)', category: 'Phòng thi & Giám sát', peak: false,
         checklist: [
-          'Kiểm tra thẻ/áo ICPC Camp',
-          'Dẫn thí sinh vào đúng phòng',
-          'Hỗ trợ gọi kỹ thuật khi lỗi máy'
+          'Kiểm tra áo/thẻ ICPC Camp trước giờ thi 30 phút',
+          'Dẫn thí sinh đúng phòng (lưu ý: không dùng B204 & B210)',
+          'Gọi Kỹ thuật ngay khi có lỗi máy hoặc mạng'
         ]
       },
       {
-        id: 3, day: 'T2', dateLabel: 'Thứ 2 (07/12)', time: '13:00 - 17:00',
+        id: 3, day: 'T2', time: '13:00 – 17:00',
         title: 'Hướng dẫn giải đề Pre-VOI (Ngày 1)',
         location: 'Khu K.C (K.C105, K.C106)', category: 'Phòng thi & Giám sát', peak: false,
         checklist: [
-          'Mở phòng, kiểm tra máy chiếu/micro',
-          'Hướng dẫn học sinh di chuyển từ K.B sang K.C'
+          'Mở phòng, kiểm tra máy chiếu, micro, nước cho giảng viên',
+          'Hướng dẫn học sinh di chuyển từ Khu K.B sang Khu K.C'
         ]
       },
       {
-        id: 4, day: 'T2', dateLabel: 'Thứ 2 (07/12)', time: '13:30 - 15:30',
+        id: 4, day: 'T2', time: '13:30 – 15:30',
         title: "Đăng ký, tiếp nhận các đội OlpAI'26",
         location: 'Viện eSTI', category: 'Check-in & Vật phẩm', peak: false,
         checklist: [
-          'Nhận danh sách xuất từ olp.vn có ký tên đóng dấu trường',
-          'Thu lệ phí nếu chưa chuyển khoản',
-          'Cấp phát áo, thẻ tham dự, quà'
+          'Thu danh sách xuất từ olp.vn có ký tên & đóng dấu đỏ trường',
+          'Thu lệ phí trực tiếp nếu đoàn chưa chuyển khoản',
+          'Cấp phát áo thi đấu, thẻ tham dự, quà & cẩm nang'
         ]
       },
       {
-        id: 5, day: 'T2', dateLabel: 'Thứ 2 (07/12)', time: '16:00 - 18:00',
-        title: 'Các đội OlpAI nhận vị trí thi & thử hệ thống',
-        location: 'Tầng 3 - Trung tâm Sinh viên (Khu F)', category: 'Phòng thi & Giám sát', peak: false,
+        id: 5, day: 'T2', time: '16:00 – 18:00',
+        title: "Các đội OlpAI'26 nhận vị trí thi & thử hệ thống",
+        location: 'Tầng 3 – Trung tâm Sinh viên (Khu F)', category: 'Phòng thi & Giám sát', peak: false,
         checklist: [
-          'Dẫn 63 đội (188 SV) vào đúng bàn theo danh sách olp.vn',
-          'Phối hợp kỹ thuật xử lý lỗi máy/mạng'
+          'Dẫn 63 đội (188 SV) vào đúng bàn theo danh sách mục OLP AI trên olp.vn',
+          'Phối hợp đội Kỹ thuật xử lý sự cố đăng nhập / mạng'
         ]
       },
+
       // Thứ 3 (08/12)
       {
-        id: 6, day: 'T3', dateLabel: 'Thứ 3 (08/12)', time: '07:00 - 08:00',
+        id: 6, day: 'T3', time: '07:00 – 08:00',
         title: "Lễ Khai mạc Chung kết OlpAI'26",
         location: 'Hội trường K', category: 'Khánh tiết & Lễ', peak: false,
         checklist: [
-          'Đón tiếp đại biểu 07:00',
-          'Ổn định tổ chức',
-          'Hỗ trợ trao thưởng OlpAI miền Bắc-Trung-Nam'
+          'Đón tiếp đại biểu từ 07:00, ổn định tổ chức trước 07:15',
+          'Hỗ trợ trao thưởng OlpAI miền Bắc–Trung–Nam & phát biểu HĐCM (07:30)'
         ]
       },
       {
-        id: 7, day: 'T3', dateLabel: 'Thứ 3 (08/12)', time: '07:30 - 12:00',
-        title: 'Thi Pre-VOI (THPT - Ngày 2)',
-        location: 'Khu K.B (B202, B203, B205-B209)', category: 'Phòng thi & Giám sát', peak: false,
+        id: 7, day: 'T3', time: '07:30 – 12:00',
+        title: 'Thi Pre-VOI (THPT – Ngày 2)',
+        location: 'Khu K.B (B202, B203, B205–B209)', category: 'Phòng thi & Giám sát', peak: false,
         checklist: [
-          'Kiểm tra thẻ/áo trước giờ thi 30p',
-          'Kiểm soát người không phận sự'
+          'Kiểm tra thẻ/áo trước giờ thi 30 phút',
+          'Không để người không phận sự đi vào khu vực phòng thi'
         ]
       },
       {
-        id: 8, day: 'T3', dateLabel: 'Thứ 3 (08/12)', time: '08:00 - 14:00',
+        id: 8, day: 'T3', time: '08:00 – 14:00',
         title: "Chung kết Olympic Trí tuệ nhân tạo (OlpAI'26)",
-        location: 'Tầng 3 - Trung tâm Sinh viên', category: 'Phòng thi & Giám sát', peak: false,
+        location: 'Tầng 3 – Trung tâm Sinh viên (Khu F)', category: 'Phòng thi & Giám sát', peak: false,
         checklist: [
-          'Trực khu thi 6 tiếng liên tục',
-          'Kiểm soát ra vào khu vực thi',
-          'Hỗ trợ nước uống và chuyển yêu cầu kỹ thuật'
+          'Trực khu vực thi liên tục 6 tiếng (Khu Xanh – Tầng 3 TTSV)',
+          'Kiểm soát ra vào, chỉ thí sinh dự thi được ở khu vực thi',
+          'Hỗ trợ nước uống và báo đội Kỹ thuật khi có yêu cầu'
         ]
       },
       {
-        id: 9, day: 'T3', dateLabel: 'Thứ 3 (08/12)', time: '13:00 - 17:00',
+        id: 9, day: 'T3', time: '13:00 – 17:00',
         title: 'Hướng dẫn giải đề Pre-VOI (Ngày 2)',
         location: 'Khu K.C (K.C105, K.C106)', category: 'Phòng thi & Giám sát', peak: false,
         checklist: [
-          'Chuẩn bị thiết bị giảng dạy, nước uống cho giảng viên'
+          'Kiểm tra thiết bị trình chiếu, âm thanh và chuẩn bị nước uống giảng viên'
         ]
       },
       {
-        id: 10, day: 'T3', dateLabel: 'Thứ 3 (08/12)', time: '14:00 - 16:00',
-        title: 'Họp nhóm giám thị OLP - ICPC',
+        id: 10, day: 'T3', time: '14:00 – 16:00',
+        title: 'Họp nhóm giám thị OLP – ICPC',
         location: 'Phòng họp Viện eSTI', category: 'Khánh tiết & Lễ', peak: false,
         checklist: [
-          'Setup phòng họp, tài liệu quy chế, nước uống cho giám thị'
+          'Chuẩn bị phòng họp, tài liệu quy chế và nước uống cho đội ngũ giám thị'
         ]
       },
       {
-        id: 11, day: 'T3', dateLabel: 'Thứ 3 (08/12)', time: '14:00 - 17:00',
+        id: 11, day: 'T3', time: '14:00 – 17:00',
         title: "Đăng ký OLP'26 & ICPC Asia Danang 2026",
-        location: 'Viện eSTI', category: 'Check-in & Vật phẩm', peak: true,
+        location: 'Sảnh Viện eSTI', category: 'Check-in & Vật phẩm', peak: true,
+        myShift: {
+          code: 'Ca 7',
+          dayShort: 'Thứ Ba · 08/12',
+          lead: 'Phan Vũ Ngọc Hân',
+          teamSize: '20 TNV',
+          zoneId: 'esti',
+          assignment: 'Check-in 700 khách: 10 quầy, 5 phân luồng, 3 ảnh, 5 quốc tế, 2 điều phối.'
+        },
         checklist: [
-          'Đón tiếp 83 trường (678 thí sinh OLP) & 135 đội ICPC',
-          'Kiểm tra danh sách dấu đỏ',
-          'Thu lệ phí trực tiếp (nếu có)',
-          'Phát áo thi đấu, thẻ tham dự, cẩm nang'
+          'Đầu mối ca: Phan Vũ Ngọc Hân (tổ 20 TNV) — nhận vị trí trong 10 quầy / phân luồng / điều phối',
+          'Cao điểm ~700 khách: đón 83 trường (678 TS OLP) & 135 đội ICPC',
+          'Kiểm tra danh sách xuất từ olp.vn có ký tên & đóng dấu đỏ trường',
+          'Thu lệ phí trực tiếp nếu chưa chuyển khoản (xem mức phí ở tab Tra cứu)',
+          'Cấp phát đúng áo thi đấu, thẻ tham dự, cẩm nang'
         ]
       },
+
       // Thứ 4 (09/12)
       {
-        id: 12, day: 'T4', dateLabel: 'Thứ 4 (09/12)', time: '07:30 - 09:15',
+        id: 12, day: 'T4', time: '07:30 – 09:15',
         title: 'Thử máy & hệ thống VNOJ các khối OLP',
-        location: 'Tầng 3 TTSV (Siêu Cúp), Tầng 2 K.B (Chuyên), Tầng 1 K.D2 (KC)', category: 'Phòng thi & Giám sát', peak: false,
+        location: 'T3 TTSV (Siêu Cúp) · T2 K.B (Chuyên) · T1 K.D2 (KC)', category: 'Phòng thi & Giám sát', peak: false,
         checklist: [
-          'Phân luồng thí sinh đúng tòa nhà',
-          'Hỗ trợ tìm bàn máy',
-          'Báo ngay kỹ thuật viên nếu lỗi login/mạng'
+          'Phân luồng thí sinh đúng tòa nhà theo khối thi',
+          'Hỗ trợ tra vị trí bàn máy (theo danh sách trên olp.vn)',
+          'Báo ngay Kỹ thuật nếu lỗi đăng nhập hoặc mạng'
         ]
       },
       {
-        id: 13, day: 'T4', dateLabel: 'Thứ 4 (09/12)', time: '09:00 - 10:45',
-        title: 'Đón đại biểu & Lễ Khai mạc chung OLP-OlpAI-PROCON-ICPC',
-        location: 'Tầng 3 TTSV & Phòng khánh tiết', category: 'Khánh tiết & Lễ', peak: false,
+        id: 13, day: 'T4', time: '09:00 – 10:45',
+        title: 'Đón đại biểu & Lễ Khai mạc chung OLP–OlpAI–PROCON–ICPC',
+        location: 'Tầng 3 TTSV (Ballroom) & Phòng khánh tiết', category: 'Khánh tiết & Lễ', peak: false,
         checklist: [
-          'Đón đại biểu tại Phòng khánh tiết từ 09:00',
-          'Ổn định Ballroom',
-          'Hỗ trợ trao thưởng ICPC Khu vực & Quốc gia'
+          '09:00–09:30 Đón tiếp đại biểu tại Phòng khánh tiết & Tầng 3 TTSV',
+          '09:30 Khai mạc chính thức tại Ballroom (Khu Đỏ)',
+          'Hỗ trợ phần trao thưởng ICPC Khu vực & Quốc gia Việt Nam'
         ]
       },
       {
-        id: 14, day: 'T4', dateLabel: 'Thứ 4 (09/12)', time: '10:50 - 11:45',
+        id: 14, day: 'T4', time: '10:50 – 11:45',
         title: "Lễ Tổng kết & Trao giải OlpAI'26",
-        location: 'Tầng 3 - Trung tâm Sinh viên', category: 'Khánh tiết & Lễ', peak: false,
+        location: 'Tầng 3 – Trung tâm Sinh viên (Ballroom)', category: 'Khánh tiết & Lễ', peak: false,
         checklist: [
-          'Chuẩn bị cúp, bằng khen, chứng nhận',
-          'Điều phối các đội đoạt giải xếp hàng lên sân khấu'
+          'Chuẩn bị cúp, bằng khen, chứng nhận đúng thứ tự',
+          'Điều phối các đội OlpAI đoạt giải xếp hàng lên sân khấu'
         ]
       },
       {
-        id: 15, day: 'T4', dateLabel: 'Thứ 4 (09/12)', time: '11:45 - 12:30',
+        id: 15, day: 'T4', time: '11:45 – 12:30',
         title: 'Ăn trưa thí sinh OLP & Liên hoan OlpAI',
         location: 'Tầng 1 TTSV & Khu khách mời VKU', category: 'Ăn uống & Tiệc', peak: false,
         checklist: [
           'Phát suất ăn trưa tập trung cho thí sinh cá nhân OLP tại Tầng 1 TTSV',
-          'Phục vụ giao lưu trưởng/phó đoàn và liên hoan các đội OlpAI tại khu khách mời'
+          'Hướng dẫn trưởng/phó đoàn & các đội OlpAI sang khu khách mời VKU liên hoan'
         ]
       },
       {
-        id: 16, day: 'T4', dateLabel: 'Thứ 4 (09/12)', time: '13:00 - 14:00',
+        id: 16, day: 'T4', time: '13:00 – 14:00',
         title: "Làm thủ tục vào phòng thi cá nhân OLP'26",
-        location: 'Tầng 3 TTSV, K.B (202-210), K.D2 (101-104)', category: 'Phòng thi & Giám sát', peak: false,
+        location: 'T3 TTSV · K.B (B202–B210) · K.D2 (D2.101–104)', category: 'Phòng thi & Giám sát', peak: false,
         checklist: [
-          'Kiểm tra bắt buộc 3 thứ: Áo thi đấu + Thẻ tham dự + Thẻ SV/CCCD',
-          'Chặn người không thi vào khu vực'
+          'Kiểm tra đủ 3 thứ: Áo thi đấu + Thẻ tham dự + Thẻ SV/CCCD',
+          'Chặn người không dự thi ra khỏi khu vực hành lang phòng thi'
         ]
       },
       {
-        id: 17, day: 'T4', dateLabel: 'Thứ 4 (09/12)', time: '13:00 - 17:30',
-        title: 'Thi cá nhân OLP: Siêu Cúp (4h), Chuyên, KC, HSGS (3h)',
-        location: 'Tầng 3 TTSV, K.B202-210, D2.101-104', category: 'Phòng thi & Giám sát', peak: false,
+        id: 17, day: 'T4', time: '13:00 – 17:30',
+        title: 'Thi cá nhân OLP Siêu Cúp (4 tiếng · gồm HSGS)',
+        location: 'Tầng 3 – Trung tâm Sinh viên (Khu Xanh)', category: 'Phòng thi & Giám sát', peak: false,
         checklist: [
-          'Chuyển phiếu hỏi đáp văn bản (1h đầu)',
-          'Tuyệt đối không để thí sinh tự sửa máy/chạy lệnh ping',
-          'Cảnh báo giờ (15p, 5p, 1p)',
-          'Dừng tay ngay khi có hiệu lệnh'
+          'Chuyển phiếu hỏi đáp văn bản trong 1 giờ đầu',
+          'Cấm thí sinh tự sửa máy hoặc chạy lệnh ping — báo Kỹ thuật',
+          'Công bố bảng điểm từ phút 30 · Đóng băng 45 phút cuối',
+          'Nhắc giờ ở mốc 15p, 5p, 1p · Dừng tay ngay khi có hiệu lệnh'
         ]
       },
       {
-        id: 18, day: 'T4', dateLabel: 'Thứ 4 (09/12)', time: '14:30 - 17:00',
-        title: 'Hội nghị các trưởng đoàn OLP & ICPC',
+        id: 18, day: 'T4', time: '13:30 – 17:00',
+        title: 'Thi cá nhân OLP Chuyên Tin, Không Chuyên & HSGS (3 tiếng)',
+        location: 'K.B (B202–B210) · K.D2 (101, 104 KC · 102, 103 HSGS)', category: 'Phòng thi & Giám sát', peak: false,
+        checklist: [
+          'Phân đúng phòng: Chuyên Tin (B202–B210), KC (D2.101 & 104), HSGS (D2.102 & 103)',
+          'Chuyển phiếu hỏi đáp văn bản trong 1 giờ đầu · Cấm tự sửa máy/ping',
+          'Đóng băng bảng điểm 45 phút cuối · Nhắc giờ 15p, 5p, 1p'
+        ]
+      },
+      {
+        id: 19, day: 'T4', time: '14:30 – 17:00',
+        title: 'Hội nghị các trưởng đoàn OLP & ICPC Asia Danang',
         location: 'Hội trường K', category: 'Khánh tiết & Lễ', peak: false,
         checklist: [
-          'Đón tiếp trưởng đoàn, chuẩn bị âm thanh, nước uống, tài liệu họp'
+          'Đón tiếp trưởng/phó đoàn, chuẩn bị âm thanh, tài liệu họp & nước uống'
         ]
       },
+
       // Thứ 5 (10/12)
       {
-        id: 19, day: 'T5', dateLabel: 'Thứ 5 (10/12)', time: '07:30 - 11:30',
-        title: 'Thi PROCON Vietnam 2026',
-        location: 'Giảng đường K.D2 (D2.301)', category: 'Phòng thi & Giám sát', peak: false,
+        id: 20, day: 'T5', time: '07:30 – 11:30',
+        title: 'Thi đối kháng PROCON Vietnam 2026',
+        location: 'Giảng đường K.D2 (Phòng D2.301 – Tầng 3)', category: 'Phòng thi & Giám sát', peak: false,
         checklist: [
-          'Kiểm tra thẻ/áo',
+          'Kiểm tra áo PROCON + thẻ tham dự + thẻ SV/CCCD',
           'Hỗ trợ điều phối bảng đấu đối kháng và kỹ thuật phòng máy'
         ]
       },
       {
-        id: 20, day: 'T5', dateLabel: 'Thứ 5 (10/12)', time: '07:30 - 15:30',
+        id: 21, day: 'T5', time: '07:30 – 15:30',
         title: 'Thi Hackathon Phần mềm nguồn mở',
         location: 'Giảng đường K.D2 (D2.102 & D2.103)', category: 'Phòng thi & Giám sát', peak: false,
         checklist: [
-          'Trực phòng thi cả ngày',
-          'Đảm bảo nguồn điện, mạng, nước uống cho các đội thi'
+          'Trực phòng thi cả ngày, đảm bảo nguồn điện, mạng và nước uống cho các đội'
         ]
       },
       {
-        id: 21, day: 'T5', dateLabel: 'Thứ 5 (10/12)', time: '12:30 - 14:30',
+        id: 22, day: 'T5', time: '12:30 – 14:30',
         title: 'Check-in, chụp ảnh đội Quốc tế & Quầy Nhà tài trợ',
-        location: 'Sảnh tầng 3 TTSV', category: 'Check-in & Vật phẩm', peak: false,
+        location: 'Sảnh Tầng 3 & Tầng 2 TTSV (Tech Fair)', category: 'Check-in & Vật phẩm', peak: false,
         checklist: [
-          'Hỗ trợ check-in và hướng dẫn chụp ảnh các đội Quốc tế',
-          'Điều phối khu vực giao lưu, nhận quà Nhà tài trợ (Tech Fair)'
+          'Đón tiếp, hỗ trợ check-in và hướng dẫn chụp ảnh các đội Quốc tế',
+          'Điều phối khách tham quan giao lưu, nhận quà tại Khu vực Nhà tài trợ'
         ]
       },
       {
-        id: 22, day: 'T5', dateLabel: 'Thứ 5 (10/12)', time: '14:30 - 15:30',
+        id: 23, day: 'T5', time: '14:30 – 15:30',
         title: 'Lễ Khai mạc ICPC Asia Danang 2026',
-        location: 'Tầng 3 - Trung tâm Sinh viên', category: 'Khánh tiết & Lễ', peak: false,
+        location: 'Tầng 3 – Trung tâm Sinh viên (Ballroom)', category: 'Khánh tiết & Lễ', peak: false,
         checklist: [
-          'Đón tiếp đại biểu (14:45)',
-          'Ổn định 135 đội tuyển trong Ballroom',
-          'Hỗ trợ phần giới thiệu đội tuyển'
+          '14:45 Đón tiếp đại biểu, ổn định 135 đội tuyển trong Ballroom',
+          '15:00 Phát biểu BTC · 15:40 Hỗ trợ phần giới thiệu các đội tuyển'
         ]
       },
       {
-        id: 23, day: 'T5', dateLabel: 'Thứ 5 (10/12)', time: '16:00 - 16:45',
+        id: 24, day: 'T5', time: '16:00 – 16:45',
         title: 'Họp trưởng đoàn ICPC Asia Danang',
         location: 'Hội trường K', category: 'Khánh tiết & Lễ', peak: false,
         checklist: [
-          'Đón tiếp HLV Việt Nam & Quốc tế, phát tài liệu họp'
+          'Đón tiếp HLV Việt Nam & Quốc tế, phát tài liệu họp và hỗ trợ dẫn đường'
         ]
       },
       {
-        id: 24, day: 'T5', dateLabel: 'Thứ 5 (10/12)', time: '16:00 - 18:00',
+        id: 25, day: 'T5', time: '16:00 – 18:00',
         title: 'Nhận máy, thử máy & Thu Team Notebook ICPC',
-        location: 'Khu thi ICPC (Tầng 3 TTSV - 140 bàn)', category: 'Phòng thi & Giám sát', peak: false,
+        location: 'Khu thi ICPC (Tầng 3 TTSV – 140 bàn)', category: 'Phòng thi & Giám sát', peak: false,
         checklist: [
-          'Dẫn 135 đội vào đúng vị trí Team-PC',
-          'Thu và kiểm tra Team Notebook của từng đội',
-          'Báo kỹ thuật nếu lỗi máy'
+          'Dẫn 135 đội vào đúng bàn Team-PC theo danh sách mục Kỳ thi ICPC trên olp.vn',
+          'Thu và kiểm tra tài liệu Team Notebook của từng đội',
+          'Báo đội Kỹ thuật xử lý ngay nếu có lỗi máy hoặc kết nối'
         ]
       },
       {
-        id: 25, day: 'T5', dateLabel: 'Thứ 5 (10/12)', time: '18:30 - 20:30',
+        id: 26, day: 'T5', time: '18:30 – 20:30',
         title: 'Jane Street Social Event (Sheraton Grand Resort)',
-        location: 'Sảnh Trung tâm Sinh viên', category: 'Điều phối xe', peak: false,
+        location: 'Xe đón tại Sảnh Trung tâm Sinh viên', category: 'Điều phối xe', peak: false,
         checklist: [
-          'Điểm danh, hướng dẫn các đoàn lên đúng xe đón tại Sảnh TTSV di chuyển đến Sheraton Grand Resort'
+          'Điểm danh, hướng dẫn các đoàn lên đúng xe đón tại Sảnh TTSV đi Sheraton Grand Resort'
         ]
       },
       {
-        id: 26, day: 'T5', dateLabel: 'Thứ 5 (10/12)', time: '18:30 - 20:00',
-        title: 'Giao lưu ICPC CAMP (THPT)',
+        id: 27, day: 'T5', time: '18:30 – 20:00',
+        title: 'Giao lưu ICPC CAMP (học sinh THPT)',
         location: 'Khuôn viên VKU', category: 'Ăn uống & Tiệc', peak: false,
         checklist: [
-          'Hỗ trợ setup không gian, âm thanh và hậu cần đồ ăn nhẹ cho học sinh THPT'
+          'Hỗ trợ sắp xếp không gian, âm thanh và đồ ăn nhẹ giao lưu học sinh THPT'
         ]
       },
+
       // Thứ 6 (11/12)
       {
-        id: 27, day: 'T6', dateLabel: 'Thứ 6 (11/12)', time: '07:00 - 07:45',
-        title: 'Thủ tục vào khu thi ICPC Asia Danang 2026',
+        id: 28, day: 'T6', time: '07:00 – 07:45',
+        title: 'Làm thủ tục vào khu thi ICPC Asia Danang 2026',
         location: 'Khu thi ICPC (Tầng 3 TTSV)', category: 'Phòng thi & Giám sát', peak: false,
         checklist: [
           'Kiểm tra áo ICPC + thẻ tham dự + thẻ SV/CCCD',
-          'Ổn định 405 thí sinh (135 đội) trước giờ G'
+          'Ổn định 135 đội (405 thí sinh) vào đúng vị trí trước 07:45'
         ]
       },
       {
-        id: 28, day: 'T6', dateLabel: 'Thứ 6 (11/12)', time: '08:00 - 13:00',
+        id: 29, day: 'T6', time: '08:00 – 13:00',
         title: 'Thi chính thức ICPC Asia Danang (5h) & Ăn trưa tại chỗ',
         location: 'Khu thi ICPC (Tầng 3 TTSV)', category: 'Ăn uống & Tiệc', peak: true,
         checklist: [
-          'Phục vụ suất ăn trưa & nước giải khát trực tiếp tại bàn thi cho 135 đội',
-          'Hỗ trợ kỹ thuật/phiếu hỏi',
-          'Lưu ý dừng công bố bảng điểm 60 phút cuối'
+          'Cao điểm: phục vụ suất ăn trưa & nước giải khát tận bàn cho 135 đội',
+          'Hỗ trợ chuyển phiếu hỏi (1h đầu) & gọi Kỹ thuật khi có sự cố máy',
+          'Công bố bảng điểm từ phút 45 · Đóng băng 60 phút cuối (từ 12:00)',
+          'Nhắc giờ 15p, 5p, 1p · Dừng tay ngay khi có hiệu lệnh kết thúc'
         ]
       },
       {
-        id: 29, day: 'T6', dateLabel: 'Thứ 6 (11/12)', time: '11:45 - 12:30',
+        id: 30, day: 'T6', time: '11:45 – 12:30',
         title: 'Ăn trưa cho trưởng/phó đoàn',
         location: 'Khuôn viên VKU', category: 'Ăn uống & Tiệc', peak: false,
         checklist: [
-          'Hướng dẫn và phục vụ bữa trưa tập trung cho các HLV, trưởng/phó đoàn'
+          'Hướng dẫn và phục vụ bữa trưa tập trung cho HLV, trưởng/phó đoàn'
         ]
       },
       {
-        id: 30, day: 'T6', dateLabel: 'Thứ 6 (11/12)', time: '15:00 - 18:30',
+        id: 31, day: 'T6', time: '15:00 – 18:30',
         title: 'Giao lưu văn hóa đoàn Quốc tế tại Hội An',
-        location: 'Sảnh TTSV -> Hội An', category: 'Điều phối xe', peak: false,
+        location: 'Sảnh TTSV → Hội An', category: 'Điều phối xe', peak: false,
         checklist: [
-          'Điểm danh, hướng dẫn các đội Quốc tế lên xe đi Hội An (đội Việt Nam tự do)'
+          'Điểm danh và hướng dẫn các đội Quốc tế lên đúng xe đi Hội An (đội Việt Nam tự do)'
         ]
       },
       {
-        id: 31, day: 'T6', dateLabel: 'Thứ 6 (11/12)', time: '15:45 - 16:30',
+        id: 32, day: 'T6', time: '15:45 – 16:30',
         title: 'Trao giải Kỳ thi ICPC Camp HSGS',
         location: 'Hội trường K', category: 'Khánh tiết & Lễ', peak: false,
         checklist: [
-          'Chuẩn bị giải thưởng, giấy chứng nhận, ổn định học sinh THPT'
+          'Chuẩn bị giải thưởng, chứng nhận và ổn định học sinh THPT lên nhận giải'
         ]
       },
       {
-        id: 32, day: 'T6', dateLabel: 'Thứ 6 (11/12)', time: '16:45 - 19:10',
+        id: 33, day: 'T6', time: '16:00 – 19:10',
         title: 'Lễ Tổng kết & Trao giải OLP, OlpAI, PROCON & ICPC',
-        location: 'Tầng 3 - Trung tâm Sinh viên', category: 'Khánh tiết & Lễ', peak: false,
+        location: 'Tầng 3 – Trung tâm Sinh viên (Ballroom)', category: 'Khánh tiết & Lễ', peak: true,
+        myShift: {
+          code: 'Ca 27',
+          dayShort: 'Thứ Sáu · 11/12',
+          lead: 'Võ Thị Hạnh Phương',
+          teamSize: '~20 TNV',
+          zoneId: 'zonef',
+          assignment: 'Lễ tân chính: 2 đón VIP, 2 dẫn giải, 4 khay giải, 2 hậu đài; tập dượt, phân luồng 800 khách, hướng dẫn ghế, xếp hàng đội nhận giải.'
+        },
         checklist: [
-          'Đón đại biểu (16:45)',
-          'Trao giải OLP/PROCON (17:00-18:20)',
-          'Chuẩn bị cờ đăng cai 2027 (18:45)',
-          'Trao giải ICPC (18:40-19:10)'
+          '16:00 Có mặt sớm để tập dượt & nhận nhiệm vụ từ Đầu mối Võ Thị Hạnh Phương',
+          'Phân luồng ~800 khách, hướng dẫn chỗ ngồi, hỗ trợ lễ tân / khay giải / hậu đài',
+          '16:45 Đón đại biểu · 17:00–18:20 Xếp hàng & trao giải OLP, OlpAI, PROCON',
+          '18:40–19:10 Trao giải ICPC Asia Danang · 18:45 Nghi thức trao cờ đăng cai 2027'
         ]
       },
       {
-        id: 33, day: 'T6', dateLabel: 'Thứ 6 (11/12)', time: '19:15 - 20:30',
+        id: 34, day: 'T6', time: '19:15 – 20:30',
         title: 'Tiệc liên hoan, giao lưu bế mạc',
-        location: 'Tầng 3 - Trung tâm Sinh viên', category: 'Ăn uống & Tiệc', peak: false,
+        location: 'Tầng 3 – Trung tâm Sinh viên', category: 'Ăn uống & Tiệc', peak: false,
         checklist: [
-          'Hướng dẫn các đội vào bàn tiệc',
-          'Phục vụ liên hoan',
-          'Kiểm tra, thu dọn vật tư sau sự kiện'
+          'Hướng dẫn các đội vào bàn tiệc và hỗ trợ phục vụ liên hoan',
+          'Kiểm tra, thu dọn bảng tên, vật tư sau khi kết thúc sự kiện'
         ]
       }
     ];
 
     const MAP_ZONES = [
       {
+        id: 'zonef',
         name: 'Trung tâm Sinh viên (Khu F)',
-        badge: 'Tâm điểm sự kiện',
-        badgeColor: 'bg-vku-blue text-white',
+        tag: 'Tâm điểm sự kiện',
+        direction: 'Từ Cổng Chính đi thẳng qua Đài nước, rẽ phải cuối sân (gần sân vận động).',
         items: [
-          { floor: 'Tầng 1', desc: 'Khu ăn trưa tập trung thí sinh cá nhân OLP' },
-          { floor: 'Tầng 2', desc: 'Tech Fair Area (Quầy Nhà tài trợ & Giao lưu)' },
-          { floor: 'Tầng 3 & Sảnh', desc: 'Ballroom (Khai/Bế mạc, Trao giải, Tiệc liên hoan) & Khu thi chính 140 bàn (OlpAI, Siêu Cúp, ICPC); Điểm đón xe Sheraton & Hội An' }
+          { floor: 'Tầng 1', desc: 'Khu ăn trưa tập trung thí sinh cá nhân OLP (trưa T4 09/12).' },
+          { floor: 'Tầng 2', desc: 'Tech Fair Area — Quầy Nhà tài trợ & giao lưu nhận quà.' },
+          { floor: 'Tầng 3 & Sảnh', desc: 'Chia đôi rõ rệt: Khu Đỏ = Ballroom (Khai/Bế mạc, Trao giải, Tiệc) và Khu Xanh = Khu thi 140 bàn (OlpAI, Siêu Cúp, ICPC). Sảnh là điểm đón xe đi Sheraton & Hội An.' }
         ]
       },
       {
+        id: 'esti',
         name: 'Viện eSTI',
-        badge: 'Check-in chính',
-        badgeColor: 'bg-indigo-600 text-white',
+        tag: 'Check-in chính',
+        direction: 'Từ Cổng Chính đi qua Đài nước, rẽ trái đi thẳng về phía sau Khu A (cạnh Cổng Ký túc xá).',
         items: [
-          { floor: 'Khu đón tiếp', desc: "Check-in / Đăng ký chính các đoàn (OlpAI'26, OLP'26, ICPC Asia Danang)" },
-          { floor: 'Phòng họp', desc: 'Họp nhóm giám thị OLP - ICPC (chiều 08/12)' }
+          { floor: 'Sảnh đón tiếp', desc: "Check-in & tiếp nhận đoàn OlpAI'26 (chiều T2), OLP'26 & ICPC Asia Danang (chiều T3)." },
+          { floor: 'Phòng họp', desc: 'Họp nhóm giám thị OLP – ICPC (14:00–16:00 T3 08/12).' }
         ]
       },
       {
-        name: 'Hội trường K (Round Hall)',
-        badge: 'Hội nghị & Lễ',
-        badgeColor: 'bg-purple-600 text-white',
+        id: 'hallk',
+        name: 'Hội trường K (Round Hall) & K3.1',
+        tag: 'Hội nghị & BTC',
+        direction: 'Đi thẳng theo trục chính từ Cổng Chính qua Đài phun nước là gặp ngay phía trước.',
         items: [
-          { floor: 'Hội trường chính', desc: 'Khai mạc ICPC Camp (07/12), Khai mạc OlpAI (08/12), Hội nghị trưởng đoàn OLP & ICPC (09-10/12), Trao giải ICPC Camp (11/12)' }
+          { floor: 'Hội trường K', desc: 'Khai mạc ICPC Camp (T2), Khai mạc OlpAI (T3), Họp trưởng đoàn OLP & ICPC (T4–T5), Trao giải ICPC Camp (T6).' },
+          { floor: 'Phòng K3.1', desc: 'Phòng họp Ban Tổ chức kỳ thi (nằm liền kề cụm Hội trường K).' }
         ]
       },
       {
+        id: 'zoneb',
         name: 'Giảng đường K.B (Tầng 2)',
-        badge: 'Chuyên Tin & Pre-VOI',
-        badgeColor: 'bg-sky-600 text-white',
+        tag: 'Chuyên Tin & Pre-VOI',
+        direction: 'Từ Cổng Chính đi vào rẽ trái ngay tòa nhà lớn bên tay trái (cạnh Khu C).',
         items: [
-          { floor: 'B202 – B210', desc: 'Thi khối Chuyên Tin OLP (09/12)' },
-          { floor: 'B202, B203, B205–B209', desc: 'Thi Pre-VOI THPT (07-08/12, trừ B204 & B210)' }
+          { floor: 'B202 – B210', desc: '9 phòng thi khối Chuyên Tin OLP (chiều T4 09/12).' },
+          { floor: 'B202, B203, B205–B209', desc: '7 phòng thi Pre-VOI THPT (sáng T2 & T3; trừ B204 & B210).' }
         ]
       },
       {
+        id: 'zoned2',
         name: 'Giảng đường K.D2',
-        badge: 'KC, PMNM & PROCON',
-        badgeColor: 'bg-emerald-600 text-white',
+        tag: 'KC, PMNM & PROCON',
+        direction: 'Từ Cổng Chính đi qua Đài nước rẽ phải, nằm ngay sau Khu E (cạnh bãi xe P).',
         items: [
-          { floor: 'D2.101 & D2.104', desc: 'Thi khối Không Chuyên Tin OLP (09/12)' },
-          { floor: 'D2.102 & D2.103', desc: 'Thi Chuyên Tin HSGS (09/12) & Hackathon Phần mềm nguồn mở (10/12)' },
-          { floor: 'D2.301', desc: 'Thi đối kháng PROCON Vietnam 2026 (10/12)' }
+          { floor: 'D2.101 & D2.104', desc: 'Thi khối Không Chuyên Tin OLP (chiều T4 09/12).' },
+          { floor: 'D2.102 & D2.103', desc: 'Thi Chuyên Tin HSGS (chiều T4) & Hackathon PMNM (cả ngày T5 10/12).' },
+          { floor: 'D2.301 (Tầng 3)', desc: 'Thi đối kháng PROCON Vietnam 2026 (sáng T5 10/12).' }
         ]
       },
       {
+        id: 'zonec',
         name: 'Giảng đường K.C',
-        badge: 'ICPC Camp THPT',
-        badgeColor: 'bg-amber-600 text-white',
+        tag: 'ICPC Camp THPT',
+        direction: 'Nằm ngay sát bên trái Giảng đường K.B (gần khu Cổng Ký túc xá).',
         items: [
-          { floor: 'K.C105 & K.C106', desc: 'Hướng dẫn giải đề Pre-VOI (chiều 07-08/12)' }
-        ]
-      },
-      {
-        name: 'Phòng K3.1',
-        badge: 'Ban Tổ chức',
-        badgeColor: 'bg-rose-600 text-white',
-        items: [
-          { floor: 'Khu hành chính', desc: 'Phòng họp Ban Tổ chức kỳ thi' }
+          { floor: 'K.C105 & K.C106', desc: 'Hướng dẫn giải đề Pre-VOI (13:00–17:00 chiều T2 & T3).' }
         ]
       }
     ];
 
+    const ROOM_DIRECTORY = [
+      { room: 'ICPC Area / Tầng 3 TTSV', zone: 'Khu F · Tầng 3', events: 'OlpAI (08/12) · Siêu Cúp (09/12) · Thử máy ICPC (10/12) · ICPC Chính thức (11/12) · Khai/Bế mạc' },
+      { room: 'Tầng 1 TTSV', zone: 'Khu F · Tầng 1', events: 'Ăn trưa tập trung thí sinh cá nhân OLP (11:45–12:30, 09/12)' },
+      { room: 'Tầng 2 TTSV', zone: 'Khu F · Tầng 2', events: 'Tech Fair Area — Quầy Nhà tài trợ & giao lưu' },
+      { room: 'Viện eSTI', zone: 'Sau Khu A', events: 'Check-in OlpAI (07/12), Check-in OLP & ICPC (08/12), Họp giám thị (08/12)' },
+      { room: 'Hội trường K', zone: 'Trung tâm (Round Hall)', events: 'Khai mạc ICPC Camp (07/12), Khai mạc OlpAI (08/12), Họp trưởng đoàn (09–10/12), Trao giải Camp (11/12)' },
+      { room: 'Phòng K3.1', zone: 'Cụm Hội trường K', events: 'Phòng họp Ban Tổ chức' },
+      { room: 'K.B202, K.B203, K.B205–B209', zone: 'Khu K.B · Tầng 2', events: 'Pre-VOI THPT (07–08/12, 07:30–12:00) & OLP Chuyên Tin (09/12, 13:30–17:00)' },
+      { room: 'K.B204 & K.B210', zone: 'Khu K.B · Tầng 2', events: 'Chỉ thi OLP Chuyên Tin (09/12) · KHÔNG dùng cho Pre-VOI' },
+      { room: 'K.D2-101 & K.D2-104', zone: 'Khu K.D2 · Tầng 1', events: 'Thi OLP Không Chuyên Tin (09/12, 13:30–17:00)' },
+      { room: 'K.D2-102 & K.D2-103', zone: 'Khu K.D2 · Tầng 1', events: 'Thi Chuyên Tin HSGS (09/12) & Hackathon PMNM (10/12, 07:30–15:30)' },
+      { room: 'K.D2-301', zone: 'Khu K.D2 · Tầng 3', events: 'Thi đối kháng PROCON Vietnam 2026 (10/12, 07:30–11:30)' },
+      { room: 'K.C105 & K.C106', zone: 'Khu K.C · Tầng 1', events: 'Hướng dẫn giải đề Pre-VOI (07–08/12, 13:00–17:00)' }
+    ];
+
     const RULES_DATA = [
       {
-        title: '1. Kiểm tra vào phòng (Trước 30 phút)',
+        title: '1. Vào phòng thi (Trước 30 phút)',
         tag: 'Bắt buộc',
-        color: 'border-l-vku-blue',
+        tone: 'badge-brand',
         points: [
-          'Bắt buộc đúng 3 thứ: <strong>Áo thi đấu</strong> (OLP / OlpAI / PROCON / ICPC / ICPC Camp) + <strong>Thẻ tham dự</strong> + <strong>Thẻ SV hoặc CCCD</strong>.',
-          'Người không dự thi tuyệt đối không hoạt động trong khu vực thi.'
+          'Bắt buộc đủ 3 thứ: <strong>Áo thi đấu</strong> (đúng khối OLP/OlpAI/PROCON/ICPC/Camp) + <strong>Thẻ tham dự</strong> + <strong>Thẻ SV hoặc CCCD</strong>.',
+          'Người không dự thi tuyệt đối không vào hoặc hoạt động trong khu vực thi.'
         ]
       },
       {
         title: '2. Hỏi đáp đề thi (Clarification)',
         tag: '1 giờ đầu',
-        color: 'border-l-purple-500',
+        tone: 'badge-warn',
         points: [
-          'Chỉ nhận câu hỏi bằng văn bản trong <strong>1 GIỜ ĐẦU TIÊN</strong> của buổi thi.',
-          'Câu trả lời chỉ gồm 5 mẫu chuẩn: <em>"Đúng"</em>, <em>"Không đúng"</em>, <em>"Câu trả lời có trong đầu bài"</em>, <em>"Câu hỏi không đúng quy cách"</em>, <em>"Không bình luận"</em>.'
+          'Chỉ nhận câu hỏi bằng <strong>văn bản</strong> trong <strong>1 giờ đầu tiên</strong> của buổi thi.',
+          'Chỉ có 5 mẫu trả lời chuẩn: <em>“Đúng”</em>, <em>“Không đúng”</em>, <em>“Câu trả lời có trong đầu bài”</em>, <em>“Câu hỏi không đúng quy cách”</em>, <em>“Không bình luận”</em>.'
         ]
       },
       {
         title: '3. Sự cố máy tính & mạng',
         tag: 'Cấm tự sửa',
-        color: 'border-l-vku-red',
+        tone: 'badge-alert',
         points: [
-          'Thí sinh <strong>KHÔNG</strong> tự sửa máy, <strong>KHÔNG</strong> chạy lệnh <code>ping</code> hay kiểm tra mạng.',
-          'Hậu cần/Giám thị báo ngay đội <strong>Kỹ thuật & Mạng</strong> (xem Tab Hotline) đến hỗ trợ.'
+          'Thí sinh <strong>KHÔNG</strong> tự sửa máy, gỡ rối hay chạy lệnh <code class="font-mono px-1 py-0.5 rounded surface-subtle">ping</code> kiểm tra mạng.',
+          'TNV/Giám thị gọi ngay đội <strong>Kỹ thuật & Mạng</strong> ở tab Liên hệ.'
         ]
       },
       {
         title: '4. Nộp bài & Đóng băng bảng điểm',
         tag: 'Hệ thống',
-        color: 'border-l-amber-500',
+        tone: 'badge-brand',
         points: [
-          'Nộp tối đa <strong>1 lần/phút</strong>, tối đa <strong>30 lần/bài</strong> (file nguồn &le; 256KB, biên dịch &le; 10s).',
-          'Đóng băng bảng điểm: OLP cá nhân trước <strong>45 phút cuối</strong>; ICPC tập thể trước <strong>60 phút cuối</strong>.'
+          'Nộp tối đa <strong>1 lần/phút</strong>, tối đa <strong>30 lần/bài</strong> (mã nguồn ≤ 256KB, biên dịch ≤ 10 giây). Điểm bài là điểm cao nhất.',
+          '<strong>Đóng băng bảng điểm:</strong> OLP cá nhân trước <strong>45 phút cuối</strong> (mở phút 30); ICPC trước <strong>60 phút cuối</strong> (mở phút 45).'
         ]
       },
       {
         title: '5. Kết thúc giờ thi',
         tag: 'Hiệu lệnh',
-        color: 'border-l-emerald-500',
+        tone: 'badge-done',
         points: [
-          'Cảnh báo thời gian ở mốc <strong>phút thứ 15</strong>, <strong>phút thứ 5</strong> và <strong>phút cuối cùng</strong>.',
-          'Khi có tín hiệu âm thanh + lời nói kết thúc: Thí sinh <strong>dừng tay ngay lập tức</strong>, không chạm máy tính, ngồi chờ tại bàn.'
+          'Nhắc mốc thời gian ở phút thứ <strong>15</strong>, phút thứ <strong>5</strong> và <strong>phút cuối cùng</strong>.',
+          'Có tín hiệu âm thanh + lời nói kết thúc: thí sinh <strong>dừng tay ngay</strong>, không chạm máy/thiết bị, ngồi chờ tại bàn.'
         ]
+      },
+      {
+        title: '6. Cập nhật & Điều phối chung',
+        tag: 'Lưu ý TNV',
+        tone: 'badge-brand',
+        points: [
+          'Lịch trình, danh sách vị trí máy thi & thông báo thay đổi mới nhất được công bố chính thức tại <strong>www.olp.vn</strong>.',
+          'Khi có phát sinh ngoài thẩm quyền, không tự quyết — báo ngay đầu mối <strong>SVTN & Hỗ trợ thông tin</strong> ở tab Liên hệ.'
+        ]
+      }
+    ];
+
+    const DIVISIONS_DATA = [
+      {
+        name: 'OLP Siêu Cúp (Khối A)',
+        meta: 'Cá nhân · 4 tiếng · Tối đa 5 SV/trường',
+        details: 'Ngôn ngữ: C/C++, Python 3, Java. Dành cho mọi SV (kể cả đã đoạt giải QG/QT) & HSGS THPT. Thi tại Tầng 3 TTSV (chiều T4 09/12).'
+      },
+      {
+        name: 'OLP Chuyên Tin (Khối B)',
+        meta: 'Cá nhân · 3 tiếng · Tối đa 3 SV/đội',
+        details: 'Ngôn ngữ: C/C++, Python 3, Java. Dành cho SV khối ngành CNTT (748xxxx, KHDL, Toán Tin, SP Tin). Thi tại K.B202–B210 (chiều T4).'
+      },
+      {
+        name: 'OLP Không Chuyên Tin (Khối C)',
+        meta: 'Cá nhân · 3 tiếng · Tối đa 3 SV/đội',
+        details: 'Ngôn ngữ: C/C++, Python 3, Java (Pascal không khuyến khích). Dành cho SV ngoài ngành CNTT & Cao đẳng. Thi tại K.D2-101 & D2-104.'
+      },
+      {
+        name: 'ICPC Asia Danang (Khối E & F)',
+        meta: 'Tập thể 3 SV + 1 HLV · 5 tiếng · 1 máy/đội',
+        details: 'Đề tiếng Anh; ngôn ngữ C/C++, Java, Python 3. Được mang từ điển & Team Notebook (nộp kiểm tra chiều T5 10/12). Thi tại Tầng 3 TTSV (sáng T6).'
+      },
+      {
+        name: "Olympic Trí tuệ nhân tạo (OlpAI'26)",
+        meta: 'Tập thể · 6 tiếng · 63 đội / 188 SV',
+        details: 'Thi chung kết từ 08:00–14:00 T3 (08/12) tại Tầng 3 TTSV (nhận bàn & thử hệ thống chiều T2). Chi tiết quy chế trên olp.vn.'
+      },
+      {
+        name: 'PMNM (Khối H) & PROCON Vietnam',
+        meta: 'Tập thể · Sáng/cả ngày T5 (10/12)',
+        details: 'PMNM Hackathon (≤ 3 SV/đội): 07:30–15:30 tại K.D2-102 & 103. PROCON đối kháng (≤ 2 SV/đội theo Điều 3 & 6): 07:30–11:30 tại K.D2-301.'
       }
     ];
 
     const HOTLINE_GROUPS = [
       {
-        group: 'Kỹ thuật & Mạng (Gọi ngay khi máy/mạng lỗi)',
+        group: 'Kỹ thuật & Mạng (Ưu tiên khi lỗi máy / mạng)',
         urgent: true,
         contacts: [
-          { name: 'Lê Tự Thanh', org: 'VKU', phone: '0905116827', email: 'ltthanh@vku.udn.vn' },
-          { name: 'Lê Duy Thức', org: 'VAIP', phone: '0981344157', email: '' },
-          { name: 'Phạm Đức Cường', org: 'VAIP / PTIT', phone: '0787111997', email: 'cuongpd@ptit.edu.vn' },
-          { name: 'Trịnh Minh Huy', org: 'VAIP', phone: '023125039', email: '' }
+          { name: 'Lê Tự Thanh', org: 'VKU', phone: '0905116827', displayPhone: '0905 116 827', email: 'ltthanh@vku.udn.vn', note: '' },
+          { name: 'Lê Duy Thức', org: 'VAIP', phone: '0981344157', displayPhone: '0981 344 157', email: '', note: '' },
+          { name: 'Phạm Đức Cường', org: 'VAIP / PTIT', phone: '0787111997', displayPhone: '0787 111 997', email: 'cuongpd@ptit.edu.vn', note: '' },
+          { name: 'Trịnh Minh Huy', org: 'VAIP', phone: '023125039', displayPhone: '023125039', email: 'tmhuy23@apcs.fitus.edu.vn', note: 'Lưu ý: PDF gốc in 9 chữ số — ưu tiên liên hệ qua email hoặc gọi 3 đầu mối trên.' }
+        ]
+      },
+      {
+        group: 'SVTN & Hỗ trợ thông tin (Quản lý trực tiếp TNV)',
+        urgent: false,
+        contacts: [
+          { name: 'Nguyễn Hà Phương', org: 'VKU', phone: '0702401394', displayPhone: '0702 401 394', email: 'nhphuong@vku.udn.vn', note: '' },
+          { name: 'Nguyễn Trang Nhung', org: 'VAIP', phone: '0366962688', displayPhone: '0366 962 688', email: 'ntnhung.vaip@gmail.com', note: '' }
         ]
       },
       {
         group: 'Hậu cần & Tài trợ',
         urgent: false,
         contacts: [
-          { name: 'Phạm Thị Hồng Hạnh', org: 'VKU', phone: '0914747949', email: 'pthhanh@vku.udn.vn' },
-          { name: 'Nguyễn Xuân Hương', org: 'VAIP', phone: '0986727473', email: 'huongnx.vaip@gmail.com' }
-        ]
-      },
-      {
-        group: 'SVTN & Hỗ trợ thông tin',
-        urgent: false,
-        contacts: [
-          { name: 'Nguyễn Hà Phương', org: 'VKU', phone: '0702401394', email: 'nhphuong@vku.udn.vn' },
-          { name: 'Nguyễn Trang Nhung', org: 'VAIP', phone: '0366962688', email: 'ntnhung.vaip@gmail.com' }
+          { name: 'Phạm Thị Hồng Hạnh', org: 'VKU', phone: '0914747949', displayPhone: '0914 747 949', email: 'pthhanh@vku.udn.vn', note: '' },
+          { name: 'Nguyễn Xuân Hương', org: 'VAIP', phone: '0986727473', displayPhone: '0986 727 473', email: 'huongnx.vaip@gmail.com', note: '' }
         ]
       },
       {
         group: 'Thí sinh & Đội tuyển',
         urgent: false,
         contacts: [
-          { name: 'Phạm Hòa Bình', org: 'VKU', phone: '0935907789', email: 'phbinh@vku.udn.vn' },
-          { name: 'Phạm Minh Huệ', org: 'VAIP', phone: '0946363773', email: 'olpvietnam@vaip.vn' }
+          { name: 'Phạm Hòa Bình', org: 'VKU', phone: '0935907789', displayPhone: '0935 907 789', email: 'phbinh@vku.udn.vn', note: '' },
+          { name: 'Phạm Minh Huệ', org: 'VAIP', phone: '0946363773', displayPhone: '0946 363 773', email: 'olpvietnam@vaip.vn', note: '' }
         ]
       },
       {
         group: 'Phụ trách chung',
         urgent: false,
         contacts: [
-          { name: 'Lê Hà Như Thảo', org: 'VKU', phone: '0989888996', email: 'lhnthao@vku.udn.vn' },
-          { name: 'Nguyễn Long', org: 'VAIP', phone: '0903402002', email: 'nguyenlong@vaip.vn' }
+          { name: 'Lê Hà Như Thảo', org: 'VKU', phone: '0989888996', displayPhone: '0989 888 996', email: 'lhnthao@vku.udn.vn', note: '' },
+          { name: 'Nguyễn Long', org: 'VAIP', phone: '0903402002', displayPhone: '0903 402 002', email: 'nguyenlong@vaip.vn', note: '' }
         ]
       }
     ];
 
     // =========================================================================
-    // 2. APPLICATION STATE & LOCALSTORAGE
+    // 2. APPLICATION STATE & STORAGE
     // =========================================================================
-    const STORAGE_KEY_STATUS = 'vku_olp_icpc_2026_status_v1';
-    const STORAGE_KEY_CHECKS = 'vku_olp_icpc_2026_checks_v1';
-    const STORAGE_KEY_THEME = 'vku_olp_icpc_2026_theme_v1';
+    const KEYS = {
+      status: 'vku_tnv_2026_status_v2',
+      checks: 'vku_tnv_2026_checks_v2',
+      pins: 'vku_tnv_2026_pins_bach_v3',
+      theme: 'vku_olp_icpc_2026_theme_v1'
+    };
 
-    let state = {
+    const DEFAULT_PINNED_IDS = [11, 33]; // Ca 7 (08/12) & Ca 27 (11/12) — Lê Hoàng Bách
+
+    const state = {
       activeTab: 'schedule',
       selectedDay: 'ALL',
       selectedCategory: 'Tất cả',
       searchQuery: '',
       expandedIds: new Set(),
-      taskStatus: {}, // { [id]: 0 (Chưa làm) | 1 (Đang xử lý) | 2 (Đã xong) }
-      subChecks: {}   // { ["id-idx"]: boolean }
+      taskStatus: {}, // 0 = chưa làm, 1 = đang trực, 2 = xong
+      subChecks: {},
+      pinnedIds: new Set(DEFAULT_PINNED_IDS),
+      selectedZone: 'zonef',
+      activeFloor: 'kb'
     };
+
+    function detectEventToday() {
+      const now = new Date();
+      if (now.getFullYear() === 2026 && now.getMonth() === 11) {
+        const d = now.getDate();
+        if (d === 7) return 'T2';
+        if (d === 8) return 'T3';
+        if (d === 9) return 'T4';
+        if (d === 10) return 'T5';
+        if (d === 11) return 'T6';
+      }
+      return null;
+    }
 
     function loadState() {
       try {
-        const savedStatus = localStorage.getItem(STORAGE_KEY_STATUS);
-        if (savedStatus) state.taskStatus = JSON.parse(savedStatus);
-        const savedChecks = localStorage.getItem(STORAGE_KEY_CHECKS);
-        if (savedChecks) state.subChecks = JSON.parse(savedChecks);
+        const st = localStorage.getItem(KEYS.status);
+        if (st) state.taskStatus = JSON.parse(st);
+        const ck = localStorage.getItem(KEYS.checks);
+        if (ck) state.subChecks = JSON.parse(ck);
+        const pn = localStorage.getItem(KEYS.pins);
+        if (pn) state.pinnedIds = new Set(JSON.parse(pn));
 
-        const savedTheme = localStorage.getItem(STORAGE_KEY_THEME);
+        const savedTheme = localStorage.getItem(KEYS.theme);
         if (savedTheme === 'dark') {
           document.documentElement.classList.add('dark');
-        } else {
-          document.documentElement.classList.remove('dark');
         }
       } catch (e) {
-        console.error('Lỗi đọc localStorage:', e);
+        console.error('Lỗi đọc dữ liệu đã lưu:', e);
       }
+
+      const todayId = detectEventToday();
+      if (todayId) state.selectedDay = todayId;
     }
 
     function saveState() {
       try {
-        localStorage.setItem(STORAGE_KEY_STATUS, JSON.stringify(state.taskStatus));
-        localStorage.setItem(STORAGE_KEY_CHECKS, JSON.stringify(state.subChecks));
+        localStorage.setItem(KEYS.status, JSON.stringify(state.taskStatus));
+        localStorage.setItem(KEYS.checks, JSON.stringify(state.subChecks));
+        localStorage.setItem(KEYS.pins, JSON.stringify(Array.from(state.pinnedIds)));
       } catch (e) {
-        console.error('Lỗi lưu localStorage:', e);
+        console.error('Lỗi lưu dữ liệu:', e);
       }
     }
 
     // =========================================================================
-    // 3. THEME & NAVIGATION MOTION
+    // 3. THEME & NAVIGATION
     // =========================================================================
+    const SUN_SVG = '<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path stroke-linecap="round" d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>';
+    const MOON_SVG = '<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>';
+
+    function syncThemeIcons() {
+      const isDark = document.documentElement.classList.contains('dark');
+      document.querySelectorAll('.theme-icon-slot').forEach(el => {
+        el.innerHTML = isDark ? SUN_SVG : MOON_SVG;
+      });
+      const label = document.getElementById('sidebarThemeLabel');
+      if (label) label.textContent = isDark ? 'Chế độ Sáng' : 'Chế độ Tối';
+    }
+
     function toggleTheme() {
       const isDark = document.documentElement.classList.toggle('dark');
-      try {
-        localStorage.setItem(STORAGE_KEY_THEME, isDark ? 'dark' : 'light');
-      } catch (e) {}
-      showToast(isDark ? 'Đã bật chế độ Tối' : 'Đã bật chế độ Sáng');
+      try { localStorage.setItem(KEYS.theme, isDark ? 'dark' : 'light'); } catch (e) {}
+      syncThemeIcons();
+      showToast(isDark ? 'Đã chuyển sang chế độ Tối dịu mắt' : 'Đã chuyển sang chế độ Sáng');
     }
 
-    function updateNavPill() {
-      const container = document.getElementById('mainTabContainer');
-      const pill = document.getElementById('navPill');
-      const activeBtn = container.querySelector(`[data-tab="${state.activeTab}"]`);
-      if (!activeBtn || !pill) return;
-
-      pill.style.width = `${activeBtn.offsetWidth}px`;
-      pill.style.transform = `translateX(${activeBtn.offsetLeft}px)`;
-    }
-
-    function switchMainTab(tabId) {
-      if (state.activeTab === tabId) return;
+    function switchTab(tabId) {
       state.activeTab = tabId;
 
-      // Update button styles
-      document.querySelectorAll('.main-tab-btn').forEach(btn => {
-        const isActive = btn.dataset.tab === tabId;
-        btn.classList.toggle('text-vku-blue', isActive);
-        btn.classList.toggle('dark:text-blue-400', isActive);
-        btn.classList.toggle('text-slate-600', !isActive);
-        btn.classList.toggle('dark:text-slate-400', !isActive);
+      ['schedule', 'map', 'guide', 'hotline'].forEach(id => {
+        const panel = document.getElementById(`tab-${id}`);
+        if (panel) panel.classList.toggle('hidden', id !== tabId);
       });
 
-      // Slide pill smoothly
-      updateNavPill();
-
-      // Switch panels
-      ['schedule', 'map', 'rules', 'hotline'].forEach(id => {
-        const panel = document.getElementById(`tab-${id}`);
-        if (id === tabId) {
-          panel.classList.remove('hidden');
+      document.querySelectorAll('[data-nav]').forEach(btn => {
+        const active = btn.dataset.nav === tabId;
+        btn.setAttribute('aria-current', active ? 'page' : 'false');
+        if (btn.classList.contains('nav-item')) {
+          btn.style.backgroundColor = active ? 'var(--brand-soft)' : 'transparent';
+          btn.style.color = active ? 'var(--brand-soft-ink)' : 'var(--ink-muted)';
         } else {
-          panel.classList.add('hidden');
+          btn.style.backgroundColor = active ? 'var(--brand-soft)' : 'transparent';
+          btn.style.color = active ? 'var(--brand-soft-ink)' : 'var(--ink-muted)';
         }
       });
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function quickFocusSearch() {
+      if (state.activeTab !== 'schedule') switchTab('schedule');
+      setTimeout(() => {
+        const input = document.getElementById('searchInput');
+        if (input) {
+          input.focus();
+          input.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+      }, 60);
     }
 
     // =========================================================================
-    // 4. SCHEDULE FILTERS, STATS & RENDERING
+    // 4. SCHEDULE TAB: FILTERS, PINNING, STATUS, CHECKLIST
     // =========================================================================
     function renderFilters() {
-      const dayContainer = document.getElementById('dayFilterContainer');
-      dayContainer.innerHTML = DAYS.map(d => {
+      const todayId = detectEventToday();
+      const dayEl = document.getElementById('dayFilterContainer');
+      dayEl.innerHTML = DAYS.map(d => {
         const active = state.selectedDay === d.id;
+        const isToday = todayId && d.id === todayId;
         return `
           <button
+            type="button"
             onclick="selectDay('${d.id}')"
-            class="tactile-btn shrink-0 px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold border ${
-              active
-                ? 'bg-vku-blue text-white border-vku-blue shadow-sm shadow-blue-900/20'
-                : 'bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-800 hover:border-vku-blue/50'
-            }"
+            aria-pressed="${active}"
+            class="shrink-0 whitespace-nowrap px-3.5 py-2 rounded-xl text-xs font-semibold min-h-[38px] transition-colors ${active ? 'btn-brand' : 'btn-subtle'}"
           >
-            ${d.label}
+            ${d.short}${isToday ? ' · Hôm nay' : ''}
           </button>
         `;
       }).join('');
 
-      const catContainer = document.getElementById('categoryFilterContainer');
-      catContainer.innerHTML = CATEGORIES.map(cat => {
+      const pinCount = state.pinnedIds.size;
+      const catEl = document.getElementById('categoryFilterContainer');
+      catEl.innerHTML = CATEGORIES.map(cat => {
         const active = state.selectedCategory === cat;
+        const isMy = cat === 'Ca của tôi';
+        const suffix = isMy && pinCount > 0 ? ` (${pinCount})` : '';
         return `
           <button
+            type="button"
             onclick="selectCategory('${cat}')"
-            class="tactile-btn shrink-0 px-3 py-1 rounded-full text-xs font-semibold border ${
-              active
-                ? 'bg-slate-900 dark:bg-white text-white dark:text-slate-900 border-slate-900 dark:border-white'
-                : 'bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-400 border-slate-200 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800'
-            }"
+            aria-pressed="${active}"
+            class="shrink-0 whitespace-nowrap px-3 py-1.5 rounded-full text-xs font-medium min-h-[34px] transition-colors border"
+            style="${active
+              ? 'background-color: var(--ink-primary); color: var(--bg-canvas); border-color: var(--ink-primary);'
+              : 'background-color: var(--bg-surface); color: var(--ink-muted); border-color: var(--border-subtle);'}"
           >
-            ${cat}
+            ${isMy ? '★ ' : ''}${cat}${suffix}
           </button>
         `;
       }).join('');
@@ -1053,86 +1626,184 @@
 
     function selectCategory(cat) {
       state.selectedCategory = cat;
+      if (cat === 'Ca của tôi') state.selectedDay = 'ALL';
       renderFilters();
+      updateProgressSummary();
       renderScheduleList();
     }
 
     function handleSearch(val) {
       state.searchQuery = val.trim().toLowerCase();
-      const clearBtn = document.getElementById('clearSearchBtn');
-      clearBtn.classList.toggle('hidden', state.searchQuery.length === 0);
+      document.getElementById('clearSearchBtn').classList.toggle('hidden', !state.searchQuery);
       renderScheduleList();
     }
 
     function clearSearch() {
-      document.getElementById('searchInput').value = '';
+      const input = document.getElementById('searchInput');
+      input.value = '';
       handleSearch('');
+      input.focus();
     }
 
-    function updateStats() {
-      const total = SCHEDULE_DATA.length;
-      let inProgress = 0;
-      let done = 0;
+    function updateProgressSummary() {
+      const scope = state.pinnedIds.size > 0
+        ? SCHEDULE_DATA.filter(i => state.pinnedIds.has(i.id))
+        : SCHEDULE_DATA;
 
-      SCHEDULE_DATA.forEach(item => {
+      let done = 0;
+      let active = 0;
+      let anyProgress = Object.values(state.taskStatus).some(v => v > 0) ||
+                        Object.values(state.subChecks).some(Boolean);
+
+      scope.forEach(item => {
         const st = state.taskStatus[item.id] || 0;
-        if (st === 1) inProgress++;
         if (st === 2) done++;
+        if (st === 1) active++;
       });
 
-      const pct = Math.round((done / total) * 100);
-      document.getElementById('statTotal').textContent = total;
-      document.getElementById('statProgress').textContent = inProgress;
-      document.getElementById('statDone').textContent = done;
-      document.getElementById('progressPercentText').textContent = `${pct}%`;
-      document.getElementById('progressBarFill').style.width = `${pct}%`;
+      const labelPrefix = state.pinnedIds.size > 0 ? 'Ca của tôi: ' : '';
+      const activePart = active > 0 ? ` · ${active} đang trực` : '';
+      document.getElementById('compactProgressText').textContent = `${labelPrefix}${done}/${scope.length} xong${activePart}`;
+      document.getElementById('resetBtn').classList.toggle('hidden', !anyProgress);
+
+      const badge = document.getElementById('sidebarPinnedBadge');
+      if (badge) {
+        badge.textContent = state.pinnedIds.size;
+        badge.classList.toggle('hidden', state.pinnedIds.size === 0);
+      }
+
+      const quickBtn = document.getElementById('myShiftsQuickToggle');
+      if (quickBtn) {
+        const isOnlyMine = state.selectedCategory === 'Ca của tôi';
+        quickBtn.textContent = isOnlyMine ? 'Xem toàn bộ lịch' : 'Chỉ xem ca của tôi';
+        quickBtn.className = `px-3 py-1.5 rounded-xl text-xs font-semibold min-h-[34px] ${isOnlyMine ? 'btn-subtle' : 'btn-brand'}`;
+      }
+      renderMyShiftsSummary();
     }
 
-    function getStatusMeta(statusCode) {
-      if (statusCode === 1) {
-        return {
-          label: 'Đang xử lý',
-          btnClass: 'bg-amber-100 text-amber-800 border-amber-300 dark:bg-amber-950/60 dark:text-amber-300 dark:border-amber-700',
-          dotClass: 'bg-amber-500 animate-pulse'
-        };
+    function renderMyShiftsSummary() {
+      const grid = document.getElementById('myShiftsSummaryGrid');
+      if (!grid) return;
+      const assigned = SCHEDULE_DATA.filter(item => item.myShift);
+      grid.innerHTML = assigned.map(item => {
+        const ms = item.myShift;
+        const st = state.taskStatus[item.id] || 0;
+        const meta = getStatusMeta(st);
+        return `
+          <div class="rounded-xl p-3.5 surface-subtle flex flex-col justify-between gap-2.5">
+            <div class="space-y-1.5">
+              <div class="flex items-center justify-between gap-2">
+                <div class="flex items-center flex-wrap gap-1.5">
+                  <span class="text-[11px] font-bold px-2 py-0.5 rounded-md badge-brand">${ms.code}</span>
+                  <span class="text-xs font-bold text-ink-primary">${ms.dayShort}</span>
+                  <span class="font-mono text-xs font-semibold text-ink-body">${item.time}</span>
+                </div>
+                <span class="shrink-0 text-[11px] font-semibold px-2 py-0.5 rounded-md ${meta.cls}">${meta.label}</span>
+              </div>
+              <div class="text-xs font-semibold text-ink-primary">${item.location} · Đầu mối: ${ms.lead} (${ms.teamSize})</div>
+              <p class="text-xs text-ink-body leading-relaxed">${ms.assignment}</p>
+            </div>
+            <div class="flex items-center gap-2 pt-1">
+              <button
+                type="button"
+                onclick="jumpToShift(${item.id})"
+                class="px-3 py-1.5 rounded-lg text-xs font-semibold btn-subtle min-h-[34px]"
+              >
+                Mở checklist
+              </button>
+              <button
+                type="button"
+                onclick="openZoneOnMap('${ms.zoneId}')"
+                class="px-3 py-1.5 rounded-lg text-xs font-semibold btn-subtle min-h-[34px]"
+              >
+                Xem bản đồ
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function toggleMyShiftsQuickFilter() {
+      if (state.selectedCategory === 'Ca của tôi') {
+        state.selectedCategory = 'Tất cả';
+      } else {
+        state.selectedDay = 'ALL';
+        state.selectedCategory = 'Ca của tôi';
       }
-      if (statusCode === 2) {
-        return {
-          label: 'Đã xong',
-          btnClass: 'bg-emerald-100 text-emerald-800 border-emerald-300 dark:bg-emerald-950/60 dark:text-emerald-300 dark:border-emerald-700',
-          dotClass: 'bg-emerald-500'
-        };
+      renderFilters();
+      updateProgressSummary();
+      renderScheduleList();
+    }
+
+    function jumpToShift(id) {
+      state.selectedDay = 'ALL';
+      state.searchQuery = '';
+      const searchInput = document.getElementById('searchInput');
+      if (searchInput) searchInput.value = '';
+      document.getElementById('clearSearchBtn').classList.add('hidden');
+      if (state.selectedCategory !== 'Tất cả' && state.selectedCategory !== 'Ca của tôi') {
+        state.selectedCategory = 'Tất cả';
       }
-      return {
-        label: 'Chưa làm',
-        btnClass: 'bg-slate-100 text-slate-600 border-slate-200 dark:bg-slate-800 dark:text-slate-300 dark:border-slate-700',
-        dotClass: 'bg-slate-400'
-      };
+      state.expandedIds.add(id);
+      renderFilters();
+      updateProgressSummary();
+      renderScheduleList();
+      setTimeout(() => {
+        const el = document.getElementById(`task-card-${id}`);
+        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }, 60);
+    }
+
+    function openZoneOnMap(zoneId) {
+      switchTab('map');
+      selectMapZone(zoneId);
+      if (zoneId === 'zonef') switchFloorPlan('kf');
+      setTimeout(() => {
+        const el = document.getElementById('selectedZoneDetail');
+        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }, 80);
+    }
+
+    function getStatusMeta(code) {
+      if (code === 1) return { label: 'Đang trực', cls: 'badge-warn' };
+      if (code === 2) return { label: 'Đã xong', cls: 'badge-done' };
+      return { label: 'Chưa làm', cls: 'btn-subtle' };
+    }
+
+    function togglePin(event, id) {
+      event.stopPropagation();
+      if (state.pinnedIds.has(id)) {
+        state.pinnedIds.delete(id);
+        showToast('Đã bỏ ghim ca trực');
+      } else {
+        state.pinnedIds.add(id);
+        showToast('Đã ghim vào "Ca của tôi"');
+      }
+      saveState();
+      renderFilters();
+      updateProgressSummary();
+      renderScheduleList();
     }
 
     function cycleTaskStatus(event, id) {
       event.stopPropagation();
-      const current = state.taskStatus[id] || 0;
-      const next = (current + 1) % 3;
+      const next = ((state.taskStatus[id] || 0) + 1) % 3;
       state.taskStatus[id] = next;
       saveState();
-      updateStats();
+      updateProgressSummary();
 
-      // Update button DOM in-place without re-animating whole list
       const btn = document.getElementById(`status-btn-${id}`);
       const card = document.getElementById(`task-card-${id}`);
       const meta = getStatusMeta(next);
-
       if (btn) {
-        btn.className = `tactile-btn shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold border ${meta.btnClass}`;
-        btn.innerHTML = `<span class="w-2 h-2 rounded-full ${meta.dotClass}"></span><span>${meta.label}</span>`;
+        btn.className = `shrink-0 px-3 py-1.5 rounded-xl text-xs font-semibold min-h-[36px] transition-colors ${meta.cls}`;
+        btn.textContent = meta.label;
       }
       if (card) {
-        card.classList.toggle('opacity-75', next === 2);
+        card.style.opacity = next === 2 ? '0.68' : '1';
       }
-
-      const item = SCHEDULE_DATA.find(x => x.id === id);
-      showToast(`#${id}: ${meta.label}`);
+      showToast(`Đã đổi sang: ${meta.label}`);
     }
 
     function toggleAccordion(id) {
@@ -1143,10 +1814,11 @@
       }
       const content = document.getElementById(`acc-content-${id}`);
       const chevron = document.getElementById(`acc-chevron-${id}`);
-      if (content && chevron) {
-        content.classList.toggle('open');
-        chevron.classList.toggle('open');
-      }
+      const trigger = document.getElementById(`acc-trigger-${id}`);
+      const isOpen = state.expandedIds.has(id);
+      if (content) content.classList.toggle('open', isOpen);
+      if (chevron) chevron.classList.toggle('open', isOpen);
+      if (trigger) trigger.setAttribute('aria-expanded', String(isOpen));
     }
 
     function toggleSubCheck(event, taskId, idx) {
@@ -1154,155 +1826,427 @@
       const key = `${taskId}-${idx}`;
       state.subChecks[key] = !state.subChecks[key];
       saveState();
+      updateProgressSummary();
 
       const labelEl = document.getElementById(`subcheck-label-${key}`);
       if (labelEl) {
         labelEl.classList.toggle('line-through', state.subChecks[key]);
-        labelEl.classList.toggle('text-slate-400', state.subChecks[key]);
-        labelEl.classList.toggle('dark:text-slate-500', state.subChecks[key]);
+        labelEl.style.color = state.subChecks[key] ? 'var(--ink-muted)' : 'var(--ink-body)';
       }
     }
 
     function renderScheduleList() {
       const container = document.getElementById('scheduleList');
+      const q = state.searchQuery;
+
       const filtered = SCHEDULE_DATA.filter(item => {
         const matchDay = state.selectedDay === 'ALL' || item.day === state.selectedDay;
-        const matchCat = state.selectedCategory === 'Tất cả' || item.category === state.selectedCategory;
-        const q = state.searchQuery;
-        const matchSearch = !q ||
+        const matchCat =
+          state.selectedCategory === 'Tất cả'
+            ? true
+            : state.selectedCategory === 'Ca của tôi'
+              ? state.pinnedIds.has(item.id)
+              : item.category === state.selectedCategory;
+        const matchSearch =
+          !q ||
           item.title.toLowerCase().includes(q) ||
           item.location.toLowerCase().includes(q) ||
           item.category.toLowerCase().includes(q) ||
+          item.time.toLowerCase().includes(q) ||
           item.checklist.some(c => c.toLowerCase().includes(q));
         return matchDay && matchCat && matchSearch;
       });
 
       if (filtered.length === 0) {
+        const isEmptyPins = state.selectedCategory === 'Ca của tôi' && state.pinnedIds.size === 0;
         container.innerHTML = `
-          <div class="stagger-item bg-white dark:bg-slate-900 rounded-2xl p-8 text-center border border-slate-200/80 dark:border-slate-800">
-            <p class="text-sm font-semibold text-slate-600 dark:text-slate-300">Không tìm thấy đầu việc nào phù hợp.</p>
-            <p class="text-xs text-slate-400 mt-1">Thử chọn "Tất cả" hoặc xóa từ khóa tìm kiếm.</p>
+          <div class="surface-card rounded-2xl p-8 text-center space-y-2">
+            <p class="text-sm font-semibold text-ink-primary">
+              ${isEmptyPins ? 'Bạn chưa ghim ca trực nào' : 'Không tìm thấy lịch trình phù hợp'}
+            </p>
+            <p class="text-xs text-ink-muted max-w-sm mx-auto">
+              ${isEmptyPins
+                ? 'Hãy chọn tab "Tất cả" và bấm biểu tượng ngôi sao ở các ca bạn được phân công để theo dõi riêng.'
+                : 'Thử chọn "Tất cả" hoặc xóa từ khóa tìm kiếm.'}
+            </p>
+            ${isEmptyPins ? `<button type="button" onclick="selectCategory('Tất cả')" class="mt-2 btn-brand px-4 py-2 rounded-xl text-xs font-semibold min-h-[38px]">Xem tất cả lịch trực</button>` : ''}
           </div>
         `;
         return;
       }
 
-      container.innerHTML = filtered.map((item, index) => {
-        const st = state.taskStatus[item.id] || 0;
-        const meta = getStatusMeta(st);
-        const isOpen = state.expandedIds.has(item.id);
-        const catStyle = CATEGORY_STYLES[item.category] || 'bg-slate-100 text-slate-700';
-        const delay = Math.min(index * 28, 350);
+      // Group filtered items by day
+      const daysToRender = DAYS.filter(d => d.id !== 'ALL' && filtered.some(i => i.day === d.id));
 
-        const checklistHtml = item.checklist.map((text, idx) => {
-          const key = `${item.id}-${idx}`;
-          const checked = !!state.subChecks[key];
+      container.innerHTML = daysToRender.map(dayObj => {
+        const dayItems = filtered.filter(i => i.day === dayObj.id);
+        const cardsHtml = dayItems.map(item => {
+          const st = state.taskStatus[item.id] || 0;
+          const meta = getStatusMeta(st);
+          const isOpen = state.expandedIds.has(item.id);
+          const isPinned = state.pinnedIds.has(item.id);
+          const checkedCount = item.checklist.filter((_, idx) => state.subChecks[`${item.id}-${idx}`]).length;
+
+          const checklistHtml = item.checklist.map((text, idx) => {
+            const key = `${item.id}-${idx}`;
+            const checked = !!state.subChecks[key];
+            return `
+              <label onclick="event.stopPropagation()" class="flex items-start gap-3 py-2 cursor-pointer">
+                <input
+                  type="checkbox"
+                  ${checked ? 'checked' : ''}
+                  onchange="toggleSubCheck(event, ${item.id}, ${idx})"
+                  class="mt-0.5 w-4 h-4 rounded shrink-0 cursor-pointer accent-[#176B7A]"
+                />
+                <span id="subcheck-label-${key}" class="text-xs sm:text-sm leading-relaxed ${checked ? 'line-through' : ''}" style="color: ${checked ? 'var(--ink-muted)' : 'var(--ink-body)'};">
+                  ${text}
+                </span>
+              </label>
+            `;
+          }).join('');
+
           return `
-            <label onclick="event.stopPropagation()" class="flex items-start gap-2.5 py-1.5 cursor-pointer group">
-              <input
-                type="checkbox"
-                ${checked ? 'checked' : ''}
-                onchange="toggleSubCheck(event, ${item.id}, ${idx})"
-                class="mt-0.5 w-4 h-4 rounded border-slate-300 text-vku-blue focus:ring-vku-blue cursor-pointer shrink-0"
-              />
-              <span id="subcheck-label-${key}" class="text-xs sm:text-sm leading-relaxed transition-colors ${checked ? 'line-through text-slate-400 dark:text-slate-500' : 'text-slate-700 dark:text-slate-200 group-hover:text-slate-900 dark:group-hover:text-white'}">
-                ${text}
-              </span>
-            </label>
+            <article
+              id="task-card-${item.id}"
+              class="surface-card rounded-2xl overflow-hidden transition-opacity"
+              style="opacity: ${st === 2 ? '0.68' : '1'}; ${item.peak ? 'border-left: 3.5px solid var(--alert-ink);' : ''}"
+            >
+              <div
+                id="acc-trigger-${item.id}"
+                role="button"
+                tabindex="0"
+                aria-expanded="${isOpen}"
+                onclick="toggleAccordion(${item.id})"
+                onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleAccordion(${item.id});}"
+                class="p-4 cursor-pointer"
+              >
+                <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
+                  <!-- Main info -->
+                  <div class="flex-1 min-w-0 space-y-1.5">
+                    <div class="flex items-center flex-wrap gap-2">
+                      <span class="font-mono text-xs font-semibold px-2 py-0.5 rounded-md badge-brand">
+                        ${item.time}
+                      </span>
+                      ${item.myShift ? `<span class="text-[11px] font-bold px-2 py-0.5 rounded-md badge-warn">★ ${item.myShift.code} · Ca của tôi</span>` : ''}
+                      <span class="text-xs font-medium text-ink-muted">
+                        ${item.category}
+                      </span>
+                      ${item.peak ? `<span class="text-[11px] font-semibold px-2 py-0.5 rounded-md badge-alert">Cao điểm</span>` : ''}
+                    </div>
+
+                    <h4 class="text-sm sm:text-[15px] font-bold text-ink-primary leading-snug">
+                      ${item.title}
+                    </h4>
+
+                    <div class="flex items-center flex-wrap gap-x-3 gap-y-1 text-xs text-ink-muted">
+                      <span class="inline-flex items-center gap-1.5">
+                        <svg class="w-3.5 h-3.5 shrink-0" style="color: var(--brand);" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a2 2 0 01-2.828 0l-4.243-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                        <span class="font-medium text-ink-body">${item.location}</span>
+                      </span>
+                      ${item.myShift ? `<span class="text-xs font-medium text-ink-muted">Đầu mối: <strong class="text-ink-body">${item.myShift.lead}</strong></span>` : ''}
+                    </div>
+                  </div>
+
+                  <!-- Action controls -->
+                  <div class="flex items-center justify-between sm:justify-end gap-2 pt-2.5 sm:pt-0 border-t sm:border-t-0" style="border-color: var(--border-subtle);">
+                    <div class="flex items-center gap-2">
+                      <button
+                        type="button"
+                        onclick="togglePin(event, ${item.id})"
+                        aria-label="${isPinned ? 'Bỏ ghim ca này' : 'Ghim vào Ca của tôi'}"
+                        aria-pressed="${isPinned}"
+                        title="${isPinned ? 'Bỏ ghim' : 'Ghim vào Ca của tôi'}"
+                        class="w-9 h-9 rounded-xl flex items-center justify-center transition-colors ${isPinned ? 'badge-warn' : 'btn-subtle'}"
+                      >
+                        <svg class="w-4 h-4" aria-hidden="true" fill="${isPinned ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z"/></svg>
+                      </button>
+
+                      <button
+                        type="button"
+                        id="status-btn-${item.id}"
+                        onclick="cycleTaskStatus(event, ${item.id})"
+                        class="shrink-0 px-3 py-1.5 rounded-xl text-xs font-semibold min-h-[36px] transition-colors ${meta.cls}"
+                      >
+                        ${meta.label}
+                      </button>
+                    </div>
+
+                    <div class="inline-flex items-center gap-1 text-xs text-ink-muted pl-1">
+                      <span class="font-mono text-[11px]">${checkedCount}/${item.checklist.length}</span>
+                      <svg id="acc-chevron-${item.id}" class="accordion-chevron w-4 h-4 ${isOpen ? 'open' : ''}" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Checklist drawer -->
+              <div id="acc-content-${item.id}" class="accordion-content ${isOpen ? 'open' : ''}">
+                <div class="accordion-inner">
+                  <div class="px-4 pb-3.5 pt-2 border-t" style="border-color: var(--border-subtle); background-color: var(--bg-subtle);">
+                    <div class="text-[11px] font-semibold uppercase tracking-wider text-ink-muted mb-1">
+                      Việc cần làm trong ca
+                    </div>
+                    <div class="checklist-list">
+                      ${checklistHtml}
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </article>
           `;
         }).join('');
 
         return `
-          <article
-            id="task-card-${item.id}"
-            style="animation-delay: ${delay}ms"
-            onclick="toggleAccordion(${item.id})"
-            class="stagger-item bg-white dark:bg-slate-900 rounded-2xl border ${item.peak ? 'border-rose-300 dark:border-rose-800/80 ring-1 ring-rose-500/10' : 'border-slate-200/80 dark:border-slate-800'} shadow-xs hover:shadow-md transition-all cursor-pointer overflow-hidden ${st === 2 ? 'opacity-75' : ''}"
-          >
-            <div class="p-4">
-              <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
-                <!-- Left Info -->
-                <div class="flex-1 min-w-0">
-                  <div class="flex items-center flex-wrap gap-1.5 mb-1.5">
-                    <span class="inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-bold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">
-                      ${item.dateLabel}
-                    </span>
-                    <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-bold bg-vku-blueLight dark:bg-blue-950/60 text-vku-blue dark:text-blue-300">
-                      <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-                      ${item.time}
-                    </span>
-                    <span class="inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-semibold border ${catStyle}">
-                      ${item.category}
-                    </span>
-                    ${item.peak ? `<span class="inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-extrabold bg-vku-red text-white animate-pulse">CAO ĐIỂM</span>` : ''}
-                  </div>
-
-                  <h3 class="text-sm sm:text-base font-bold text-slate-900 dark:text-white leading-snug">
-                    <span class="text-slate-400 font-semibold mr-1">#${item.id}</span>${item.title}
-                  </h3>
-
-                  <div class="mt-1.5 flex items-center gap-1.5 text-xs text-slate-500 dark:text-slate-400">
-                    <svg class="w-3.5 h-3.5 text-vku-blue dark:text-blue-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
-                    <span class="font-medium">${item.location}</span>
-                  </div>
-                </div>
-
-                <!-- Right Actions: Status Button + Expand Chevron -->
-                <div class="flex items-center justify-between sm:justify-end gap-2 pt-2 sm:pt-0 border-t sm:border-t-0 border-slate-100 dark:border-slate-800/80">
-                  <button
-                    id="status-btn-${item.id}"
-                    onclick="cycleTaskStatus(event, ${item.id})"
-                    class="tactile-btn shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold border ${meta.btnClass}"
-                    title="Bấm để chuyển trạng thái"
-                  >
-                    <span class="w-2 h-2 rounded-full ${meta.dotClass}"></span>
-                    <span>${meta.label}</span>
-                  </button>
-
-                  <div class="inline-flex items-center gap-1 text-xs font-semibold text-slate-400 dark:text-slate-500 pl-1">
-                    <span class="sm:hidden">Checklist (${item.checklist.length})</span>
-                    <svg id="acc-chevron-${item.id}" class="accordion-chevron w-5 h-5 ${isOpen ? 'open' : ''}" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
-                  </div>
-                </div>
-              </div>
+          <div class="space-y-2.5">
+            <div class="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-0.5 px-1">
+              <h3 class="text-sm sm:text-base font-bold text-ink-primary">${dayObj.full}</h3>
+              <span class="text-xs text-ink-muted">${dayObj.summary}</span>
             </div>
-
-            <!-- Smooth Accordion Checklist -->
-            <div id="acc-content-${item.id}" class="accordion-content ${isOpen ? 'open' : ''}">
-              <div class="accordion-inner">
-                <div class="px-4 pb-4 pt-2 border-t border-slate-100 dark:border-slate-800/80 bg-slate-50/70 dark:bg-slate-800/30">
-                  <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500 mb-1.5">
-                    Checklist hậu cần cần thực hiện
-                  </div>
-                  <div class="divide-y divide-slate-200/50 dark:divide-slate-700/40">
-                    ${checklistHtml}
-                  </div>
-                </div>
-              </div>
+            <div class="space-y-2.5">
+              ${cardsHtml}
             </div>
-          </article>
+          </div>
         `;
       }).join('');
     }
 
     // =========================================================================
-    // 5. RENDER TAB 2 (MAP), TAB 3 (RULES), TAB 4 (HOTLINE)
+    // 5. MAP TAB: INTERACTIVE CAMPUS, FLOOR PLANS, ROOM SEARCH
     // =========================================================================
-    function renderMapTab() {
-      const grid = document.getElementById('mapGrid');
-      grid.innerHTML = MAP_ZONES.map((zone, idx) => `
-        <div style="animation-delay: ${idx * 40}ms" class="stagger-item bg-white dark:bg-slate-900 rounded-2xl p-4 sm:p-5 border border-slate-200/80 dark:border-slate-800 shadow-sm">
-          <div class="flex items-center justify-between gap-2 mb-3">
-            <h3 class="text-base font-extrabold text-slate-900 dark:text-white">${zone.name}</h3>
-            <span class="shrink-0 px-2.5 py-0.5 rounded-full text-[11px] font-bold ${zone.badgeColor}">${zone.badge}</span>
+    function selectMapZone(zoneId) {
+      state.selectedZone = zoneId;
+      document.querySelectorAll('.map-building').forEach(el => {
+        el.classList.toggle('selected', el.dataset.zone === zoneId);
+      });
+
+      const z = MAP_ZONES.find(item => item.id === zoneId) || MAP_ZONES[0];
+      const detail = document.getElementById('selectedZoneDetail');
+      detail.innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+          <h4 class="text-sm sm:text-base font-bold text-ink-primary">${z.name}</h4>
+          <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full badge-brand">${z.tag}</span>
+        </div>
+        <p class="text-xs text-ink-muted mb-3"><strong>Lối đi:</strong> ${z.direction}</p>
+        <div class="space-y-2">
+          ${z.items.map(it => `
+            <div class="flex items-start gap-2.5 text-xs sm:text-sm">
+              <span class="shrink-0 font-mono text-[11px] font-semibold px-2 py-0.5 rounded-md surface-card text-ink-primary mt-0.5">${it.floor}</span>
+              <span class="text-ink-body leading-relaxed">${it.desc}</span>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    function switchFloorPlan(floorKey) {
+      state.activeFloor = floorKey;
+      document.querySelectorAll('.floor-tab-btn').forEach(btn => {
+        const active = btn.dataset.floor === floorKey;
+        btn.style.backgroundColor = active ? 'var(--bg-surface)' : 'transparent';
+        btn.style.color = active ? 'var(--ink-primary)' : 'var(--ink-muted)';
+        btn.style.boxShadow = active ? 'var(--shadow-card)' : 'none';
+      });
+
+      const container = document.getElementById('floorPlanContainer');
+
+      if (floorKey === 'kb') {
+        container.innerHTML = `
+          <div class="space-y-3">
+            <div class="w-full overflow-x-auto rounded-xl surface-subtle p-3">
+              <svg viewBox="0 0 720 220" class="w-full h-auto min-w-[540px]" role="img" aria-label="Sơ đồ mặt bằng Tầng 2 Giảng đường K.B">
+                <!-- Corridor -->
+                <rect x="16" y="76" width="688" height="22" rx="4" fill="var(--brand-soft)"/>
+                <rect x="16" y="122" width="688" height="22" rx="4" fill="var(--brand-soft)"/>
+                <rect x="292" y="16" width="44" height="188" fill="var(--brand-soft)"/>
+
+                <!-- Top Row: Stairs | B210 | B209 | WC | Corridor | B208 | B207 | B206 | Equip -->
+                <rect x="16" y="16" width="38" height="60" rx="5" fill="var(--warn-bg)" stroke="var(--warn-border)"/>
+                <text x="35" y="50" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--warn-ink)">Thang</text>
+
+                <rect x="58" y="16" width="90" height="60" rx="5" fill="var(--bg-surface)" stroke="var(--border-strong)"/>
+                <text x="103" y="43" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ink-primary)">K.B210</text>
+                <text x="103" y="58" text-anchor="middle" font-size="9.5" fill="var(--ink-muted)">Chuyên Tin</text>
+
+                <rect x="152" y="16" width="90" height="60" rx="5" fill="var(--brand-soft)" stroke="var(--brand)"/>
+                <text x="197" y="43" text-anchor="middle" font-size="12" font-weight="700" fill="var(--brand-soft-ink)">K.B209</text>
+                <text x="197" y="58" text-anchor="middle" font-size="9.5" fill="var(--ink-body)">PreVOI · Chuyên</text>
+
+                <rect x="246" y="16" width="42" height="60" rx="5" fill="var(--alert-bg)" stroke="var(--alert-border)"/>
+                <text x="267" y="50" text-anchor="middle" font-size="11" font-weight="800" fill="var(--alert-ink)">WC</text>
+
+                <rect x="340" y="16" width="104" height="60" rx="5" fill="var(--brand-soft)" stroke="var(--brand)"/>
+                <text x="392" y="43" text-anchor="middle" font-size="12" font-weight="700" fill="var(--brand-soft-ink)">K.B208</text>
+                <text x="392" y="58" text-anchor="middle" font-size="9.5" fill="var(--ink-body)">PreVOI · Chuyên</text>
+
+                <rect x="448" y="16" width="104" height="60" rx="5" fill="var(--brand-soft)" stroke="var(--brand)"/>
+                <text x="500" y="43" text-anchor="middle" font-size="12" font-weight="700" fill="var(--brand-soft-ink)">K.B207</text>
+                <text x="500" y="58" text-anchor="middle" font-size="9.5" fill="var(--ink-body)">PreVOI · Chuyên</text>
+
+                <rect x="556" y="16" width="104" height="60" rx="5" fill="var(--brand-soft)" stroke="var(--brand)"/>
+                <text x="608" y="43" text-anchor="middle" font-size="12" font-weight="700" fill="var(--brand-soft-ink)">K.B206</text>
+                <text x="608" y="58" text-anchor="middle" font-size="9.5" fill="var(--ink-body)">PreVOI · Chuyên</text>
+
+                <rect x="664" y="16" width="40" height="60" rx="5" fill="var(--bg-surface)" stroke="var(--border-subtle)"/>
+                <text x="684" y="50" text-anchor="middle" font-size="9" font-weight="600" fill="var(--ink-muted)">Kho</text>
+
+                <!-- Center stairs -->
+                <rect x="246" y="96" width="42" height="28" rx="4" fill="var(--warn-bg)" stroke="var(--warn-border)"/>
+                <text x="267" y="114" text-anchor="middle" font-size="9" font-weight="700" fill="var(--warn-ink)">Thang</text>
+                <text x="115" y="114" text-anchor="middle" font-size="11" font-weight="700" fill="var(--ink-muted)">TẦNG 2 · KHU K.B</text>
+
+                <!-- Bottom Row: Equip | B205 | B204 | WC | Corridor | B203 | B202 | B201 | Stairs -->
+                <rect x="16" y="144" width="38" height="60" rx="5" fill="var(--bg-surface)" stroke="var(--border-subtle)"/>
+                <text x="35" y="178" text-anchor="middle" font-size="9" font-weight="600" fill="var(--ink-muted)">Kho</text>
+
+                <rect x="58" y="144" width="90" height="60" rx="5" fill="var(--brand-soft)" stroke="var(--brand)"/>
+                <text x="103" y="171" text-anchor="middle" font-size="12" font-weight="700" fill="var(--brand-soft-ink)">K.B205</text>
+                <text x="103" y="186" text-anchor="middle" font-size="9.5" fill="var(--ink-body)">PreVOI · Chuyên</text>
+
+                <rect x="152" y="144" width="90" height="60" rx="5" fill="var(--bg-surface)" stroke="var(--border-strong)"/>
+                <text x="197" y="171" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ink-primary)">K.B204</text>
+                <text x="197" y="186" text-anchor="middle" font-size="9.5" fill="var(--ink-muted)">Chuyên Tin</text>
+
+                <rect x="246" y="144" width="42" height="60" rx="5" fill="var(--alert-bg)" stroke="var(--alert-border)"/>
+                <text x="267" y="178" text-anchor="middle" font-size="11" font-weight="800" fill="var(--alert-ink)">WC</text>
+
+                <rect x="340" y="144" width="104" height="60" rx="5" fill="var(--brand-soft)" stroke="var(--brand)"/>
+                <text x="392" y="171" text-anchor="middle" font-size="12" font-weight="700" fill="var(--brand-soft-ink)">K.B203</text>
+                <text x="392" y="186" text-anchor="middle" font-size="9.5" fill="var(--ink-body)">PreVOI · Chuyên</text>
+
+                <rect x="448" y="144" width="104" height="60" rx="5" fill="var(--brand-soft)" stroke="var(--brand)"/>
+                <text x="500" y="171" text-anchor="middle" font-size="12" font-weight="700" fill="var(--brand-soft-ink)">K.B202</text>
+                <text x="500" y="186" text-anchor="middle" font-size="9.5" fill="var(--ink-body)">PreVOI · Chuyên</text>
+
+                <rect x="556" y="144" width="104" height="60" rx="5" fill="var(--bg-surface)" stroke="var(--border-subtle)" stroke-dasharray="4 3"/>
+                <text x="608" y="171" text-anchor="middle" font-size="12" font-weight="600" fill="var(--ink-muted)">K.B201</text>
+                <text x="608" y="186" text-anchor="middle" font-size="9.5" fill="var(--ink-muted)">Không thi</text>
+
+                <rect x="664" y="144" width="40" height="60" rx="5" fill="var(--warn-bg)" stroke="var(--warn-border)"/>
+                <text x="684" y="178" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--warn-ink)">Thang</text>
+              </svg>
+            </div>
+            <p class="text-xs text-ink-muted">
+              <strong>Mẹo chỉ đường:</strong> Hai cụm <strong>WC</strong> nằm ngay giữa hành lang (cạnh cầu thang giữa, giữa B209–B208 và B204–B203). Phòng <strong>B204 & B210</strong> chỉ dùng thi Chuyên Tin (09/12), không dùng cho Pre-VOI (07–08/12).
+            </p>
           </div>
-          <div class="space-y-2.5">
-            ${zone.items.map(it => `
-              <div class="flex items-start gap-2.5 text-sm">
-                <span class="shrink-0 px-2 py-0.5 rounded-md text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 mt-0.5">
-                  ${it.floor}
-                </span>
-                <p class="text-slate-600 dark:text-slate-300 text-xs sm:text-sm leading-relaxed">${it.desc}</p>
+        `;
+      } else if (floorKey === 'kd2') {
+        container.innerHTML = `
+          <div class="space-y-3">
+            <div class="w-full overflow-x-auto rounded-xl surface-subtle p-3">
+              <svg viewBox="0 0 720 190" class="w-full h-auto min-w-[540px]" role="img" aria-label="Sơ đồ mặt bằng Tầng 1 Giảng đường K.D2">
+                <!-- Top strip: D1 Admin Offices -->
+                <rect x="16" y="16" width="688" height="44" rx="8" fill="var(--bg-surface)" stroke="var(--border-subtle)"/>
+                <text x="360" y="42" text-anchor="middle" font-size="11.5" font-weight="600" fill="var(--ink-muted)">Dãy đối diện: Khu Văn phòng Hành chính (K.D1-101 → K.D1-109)</text>
+
+                <!-- Walkway -->
+                <rect x="16" y="70" width="688" height="18" rx="4" fill="var(--brand-soft)"/>
+
+                <!-- Bottom Row: Stairs | D2-104 | D2-103 | WC | D2-102 | Stairs | Gap | D2-101 -->
+                <rect x="16" y="96" width="38" height="74" rx="6" fill="var(--warn-bg)" stroke="var(--warn-border)"/>
+                <text x="35" y="137" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--warn-ink)">Thang</text>
+
+                <rect x="58" y="96" width="132" height="74" rx="6" fill="var(--brand-soft)" stroke="var(--brand)"/>
+                <text x="124" y="127" text-anchor="middle" font-size="12.5" font-weight="800" fill="var(--brand-soft-ink)">K.D2-104</text>
+                <text x="124" y="145" text-anchor="middle" font-size="10" fill="var(--ink-body)">Không Chuyên Tin (09/12)</text>
+
+                <rect x="196" y="96" width="124" height="74" rx="6" fill="var(--brand-soft)" stroke="var(--brand)"/>
+                <text x="258" y="125" text-anchor="middle" font-size="12.5" font-weight="800" fill="var(--brand-soft-ink)">K.D2-103</text>
+                <text x="258" y="141" text-anchor="middle" font-size="9.5" fill="var(--ink-body)">HSGS (09/12)</text>
+                <text x="258" y="155" text-anchor="middle" font-size="9.5" fill="var(--ink-muted)">Hackathon PMNM (10/12)</text>
+
+                <rect x="326" y="96" width="52" height="74" rx="6" fill="var(--alert-bg)" stroke="var(--alert-border)"/>
+                <text x="352" y="137" text-anchor="middle" font-size="11.5" font-weight="800" fill="var(--alert-ink)">WC</text>
+
+                <rect x="384" y="96" width="124" height="74" rx="6" fill="var(--brand-soft)" stroke="var(--brand)"/>
+                <text x="446" y="125" text-anchor="middle" font-size="12.5" font-weight="800" fill="var(--brand-soft-ink)">K.D2-102</text>
+                <text x="446" y="141" text-anchor="middle" font-size="9.5" fill="var(--ink-body)">HSGS (09/12)</text>
+                <text x="446" y="155" text-anchor="middle" font-size="9.5" fill="var(--ink-muted)">Hackathon PMNM (10/12)</text>
+
+                <rect x="514" y="96" width="38" height="74" rx="6" fill="var(--warn-bg)" stroke="var(--warn-border)"/>
+                <text x="533" y="137" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--warn-ink)">Thang</text>
+
+                <rect x="572" y="96" width="132" height="74" rx="6" fill="var(--brand-soft)" stroke="var(--brand)"/>
+                <text x="638" y="127" text-anchor="middle" font-size="12.5" font-weight="800" fill="var(--brand-soft-ink)">K.D2-101</text>
+                <text x="638" y="145" text-anchor="middle" font-size="10" fill="var(--ink-body)">Không Chuyên Tin (09/12)</text>
+              </svg>
+            </div>
+            <p class="text-xs text-ink-muted">
+              <strong>Lưu ý thêm:</strong> WC nằm ngay giữa <strong>D2-103</strong> và <strong>D2-102</strong>. Phòng thi <strong>PROCON Vietnam (D2.301)</strong> nằm ở <strong>Tầng 3</strong> cùng tòa nhà này (đi cầu thang lên 2 tầng).
+            </p>
+          </div>
+        `;
+      } else {
+        container.innerHTML = `
+          <div class="space-y-3">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div class="rounded-xl p-4 badge-brand">
+                <div class="text-xs font-bold uppercase tracking-wider mb-1">Nửa Khu Xanh · Sàn thi đấu (140 bàn)</div>
+                <p class="text-xs sm:text-sm leading-relaxed">
+                  Nơi đặt toàn bộ bàn máy thi <strong>OlpAI'26</strong> (08/12), <strong>OLP Siêu Cúp</strong> (09/12) và <strong>ICPC Asia Danang</strong> (10–11/12). Chỉ thí sinh & giám thị được phép vào sàn.
+                </p>
+              </div>
+              <div class="rounded-xl p-4 badge-alert">
+                <div class="text-xs font-bold uppercase tracking-wider mb-1">Nửa Khu Đỏ · Ballroom (Sân khấu)</div>
+                <p class="text-xs sm:text-sm leading-relaxed">
+                  Tổ chức <strong>Lễ Khai mạc chung</strong> (09/12), <strong>Trao giải OlpAI</strong> (09/12), <strong>Khai mạc ICPC</strong> (10/12), <strong>Lễ Tổng kết & Trao giải</strong> và <strong>Tiệc Bế mạc</strong> (11/12).
+                </p>
+              </div>
+            </div>
+            <div class="rounded-xl p-3.5 surface-subtle text-xs text-ink-body space-y-1">
+              <p><strong>Khán đài bao quanh Tầng 3:</strong> Dành cho đại biểu, HLV và khán giả theo dõi bảng điểm.</p>
+              <p><strong>Tầng 2:</strong> Tech Fair Area (Quầy Nhà tài trợ) · <strong>Tầng 1:</strong> Phát ăn trưa OLP (trưa 09/12) · <strong>Sảnh:</strong> Điểm tập kết xe đi Sheraton & Hội An.</p>
+            </div>
+          </div>
+        `;
+      }
+    }
+
+    function handleRoomSearch(val) {
+      const q = val.trim().toLowerCase();
+      const box = document.getElementById('roomSearchResult');
+      if (!q) {
+        box.classList.add('hidden');
+        box.innerHTML = '';
+        return;
+      }
+
+      const matches = ROOM_DIRECTORY.filter(
+        r => r.room.toLowerCase().includes(q) || r.zone.toLowerCase().includes(q) || r.events.toLowerCase().includes(q)
+      );
+
+      box.classList.remove('hidden');
+      if (matches.length === 0) {
+        box.innerHTML = `<p class="text-xs text-ink-muted py-1">Không tìm thấy phòng khớp với "<strong>${escapeHtml(val)}</strong>".</p>`;
+        return;
+      }
+
+      box.innerHTML = `
+        <div class="space-y-2 pt-1">
+          ${matches.map(m => `
+            <div class="rounded-xl p-3 surface-subtle flex flex-col sm:flex-row sm:items-center justify-between gap-1.5">
+              <div>
+                <span class="font-mono text-xs sm:text-sm font-bold text-ink-primary">${m.room}</span>
+                <span class="ml-2 text-[11px] font-semibold px-2 py-0.5 rounded-md badge-brand">${m.zone}</span>
+                <p class="text-xs text-ink-body mt-1">${m.events}</p>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    function renderMapGrid() {
+      document.getElementById('mapGrid').innerHTML = MAP_ZONES.map(z => `
+        <div class="surface-card rounded-2xl p-4 space-y-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <h4 class="text-sm font-bold text-ink-primary">${z.name}</h4>
+            <span class="shrink-0 text-[11px] font-semibold px-2 py-0.5 rounded-md badge-brand">${z.tag}</span>
+          </div>
+          <div class="space-y-1.5">
+            ${z.items.map(it => `
+              <div class="text-xs text-ink-body leading-relaxed">
+                <strong class="font-mono text-ink-primary">${it.floor}:</strong> ${it.desc}
               </div>
             `).join('')}
           </div>
@@ -1310,64 +2254,89 @@
       `).join('');
     }
 
-    function renderRulesTab() {
-      const grid = document.getElementById('rulesGrid');
-      grid.innerHTML = RULES_DATA.map((rule, idx) => `
-        <div style="animation-delay: ${idx * 45}ms" class="stagger-item bg-white dark:bg-slate-900 rounded-2xl p-4 sm:p-5 border border-slate-200/80 dark:border-slate-800 border-l-4 ${rule.color} shadow-sm">
-          <div class="flex items-center justify-between gap-2 mb-2.5">
-            <h3 class="text-sm sm:text-base font-extrabold text-slate-900 dark:text-white">${rule.title}</h3>
-            <span class="shrink-0 px-2 py-0.5 rounded-md text-[11px] font-bold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
-              ${rule.tag}
-            </span>
+    // =========================================================================
+    // 6. GUIDE TAB & HOTLINE TAB
+    // =========================================================================
+    function renderGuideTab() {
+      document.getElementById('rulesGrid').innerHTML = RULES_DATA.map(rule => `
+        <div class="surface-card rounded-2xl p-4 space-y-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <h4 class="text-sm font-bold text-ink-primary">${rule.title}</h4>
+            <span class="shrink-0 text-[11px] font-semibold px-2 py-0.5 rounded-md ${rule.tone}">${rule.tag}</span>
           </div>
-          <ul class="space-y-2">
+          <ul class="space-y-1.5">
             ${rule.points.map(pt => `
-              <li class="flex items-start gap-2 text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
-                <span class="w-1.5 h-1.5 rounded-full bg-slate-400 mt-2 shrink-0"></span>
+              <li class="flex items-start gap-2 text-xs sm:text-sm text-ink-body leading-relaxed">
+                <span class="w-1.5 h-1.5 rounded-full mt-2 shrink-0" style="background-color: var(--ink-muted);"></span>
                 <span>${pt}</span>
               </li>
             `).join('')}
           </ul>
         </div>
       `).join('');
+
+      document.getElementById('divisionsGrid').innerHTML = DIVISIONS_DATA.map(div => `
+        <div class="surface-card rounded-2xl p-4 space-y-1.5">
+          <div class="text-sm font-bold text-ink-primary">${div.name}</div>
+          <div class="text-xs font-medium" style="color: var(--brand-soft-ink);">${div.meta}</div>
+          <p class="text-xs sm:text-sm text-ink-body leading-relaxed pt-0.5">${div.details}</p>
+        </div>
+      `).join('');
     }
 
     function renderHotlineTab() {
-      const container = document.getElementById('hotlineContainer');
-      container.innerHTML = HOTLINE_GROUPS.map((grp, gIdx) => `
-        <div style="animation-delay: ${gIdx * 45}ms" class="stagger-item space-y-2.5">
-          <h3 class="text-xs sm:text-sm font-extrabold uppercase tracking-wider flex items-center gap-2 ${grp.urgent ? 'text-vku-red dark:text-rose-400' : 'text-slate-500 dark:text-slate-400'}">
-            ${grp.urgent ? '<span class="w-2 h-2 rounded-full bg-vku-red animate-ping"></span>' : ''}
+      document.getElementById('hotlineContainer').innerHTML = HOTLINE_GROUPS.map(grp => `
+        <div class="space-y-2.5">
+          <h3 class="text-xs font-bold uppercase tracking-wider px-0.5" style="color: ${grp.urgent ? 'var(--alert-ink)' : 'var(--ink-muted)'};">
             ${grp.group}
           </h3>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
             ${grp.contacts.map(c => `
-              <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 border ${grp.urgent ? 'border-rose-200 dark:border-rose-900/60' : 'border-slate-200/80 dark:border-slate-800'} shadow-xs flex flex-col justify-between gap-3">
-                <div>
+              <div class="surface-card rounded-2xl p-4 flex flex-col justify-between gap-3" style="${grp.urgent ? 'border-color: var(--alert-border);' : ''}">
+                <div class="space-y-1">
                   <div class="flex items-center justify-between gap-2">
-                    <span class="text-sm sm:text-base font-bold text-slate-900 dark:text-white">${c.name}</span>
-                    <span class="px-2 py-0.5 rounded-md text-[11px] font-bold ${c.org.includes('VKU') ? 'bg-vku-blueLight text-vku-blue dark:bg-blue-950/70 dark:text-blue-300' : 'bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300'}">
-                      ${c.org}
-                    </span>
+                    <span class="text-sm sm:text-[15px] font-bold text-ink-primary">${c.name}</span>
+                    <span class="shrink-0 text-[11px] font-semibold px-2 py-0.5 rounded-md ${c.org.includes('VKU') ? 'badge-brand' : 'surface-subtle text-ink-muted'}">${c.org}</span>
                   </div>
-                  <div class="text-sm font-mono font-semibold text-slate-700 dark:text-slate-300 mt-1">${c.phone}</div>
-                  ${c.email ? `<div class="text-xs text-slate-400 truncate mt-0.5">${c.email}</div>` : ''}
+                  <div class="font-mono text-sm font-semibold text-ink-body">${c.displayPhone}</div>
+                  ${c.email ? `<div class="text-xs font-mono text-ink-muted truncate">${c.email}</div>` : ''}
+                  ${c.note ? `<div class="text-[11px] px-2.5 py-1.5 rounded-lg badge-warn mt-1.5">${c.note}</div>` : ''}
                 </div>
-                <div class="flex items-center gap-2 pt-2 border-t border-slate-100 dark:border-slate-800">
-                  <a
-                    href="tel:${c.phone}"
-                    class="tactile-btn flex-1 inline-flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl text-xs font-bold bg-vku-blue hover:bg-vku-blueDark text-white shadow-xs"
-                  >
-                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
-                    Gọi ngay
-                  </a>
-                  <button
-                    onclick="copyPhone('${c.phone}', '${c.name}')"
-                    class="tactile-btn flex-1 inline-flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl text-xs font-bold bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200"
-                  >
-                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
-                    Copy SĐT
-                  </button>
+
+                <div class="flex items-center gap-2 pt-2.5 border-t" style="border-color: var(--border-subtle);">
+                  ${c.note && c.email ? `
+                    <a
+                      href="mailto:${c.email}"
+                      class="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold min-h-[40px] btn-brand"
+                    >
+                      <svg class="w-3.5 h-3.5 shrink-0" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+                      Gửi Email
+                    </a>
+                    <button
+                      type="button"
+                      onclick="copyText('${c.email}', 'Email ${c.name}')"
+                      class="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold min-h-[40px] btn-subtle"
+                    >
+                      <svg class="w-3.5 h-3.5 shrink-0" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+                      Copy Email
+                    </button>
+                  ` : `
+                    <a
+                      href="tel:${c.phone}"
+                      class="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold min-h-[40px] btn-brand"
+                    >
+                      <svg class="w-3.5 h-3.5 shrink-0" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+                      Gọi ngay
+                    </a>
+                    <button
+                      type="button"
+                      onclick="copyText('${c.phone}', 'SĐT ${c.name}')"
+                      class="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold min-h-[40px] btn-subtle"
+                    >
+                      <svg class="w-3.5 h-3.5 shrink-0" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+                      Copy SĐT
+                    </button>
+                  `}
                 </div>
               </div>
             `).join('')}
@@ -1377,89 +2346,89 @@
     }
 
     // =========================================================================
-    // 6. UTILITIES: CLIPBOARD, TOAST, RESET MODAL
+    // 7. UTILITIES: COPY, TOAST, MODAL
     // =========================================================================
-    function copyPhone(phone, name) {
-      const textarea = document.createElement('textarea');
-      textarea.value = phone;
-      textarea.style.position = 'fixed';
-      textarea.style.opacity = '0';
-      document.body.appendChild(textarea);
-      textarea.select();
+    function escapeHtml(str) {
+      return str.replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
+    }
+
+    function copyText(text, label) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(
+          () => showToast(`Đã copy ${label}: ${text}`),
+          () => fallbackCopy(text, label)
+        );
+      } else {
+        fallbackCopy(text, label);
+      }
+    }
+
+    function fallbackCopy(text, label) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
       try {
         document.execCommand('copy');
-        showToast(`Đã copy SĐT ${name}: ${phone}`);
+        showToast(`Đã copy ${label}: ${text}`);
       } catch (e) {
-        showToast(`SĐT: ${phone}`);
+        showToast(`${label}: ${text}`);
       }
-      document.body.removeChild(textarea);
+      document.body.removeChild(ta);
     }
 
     let toastTimer = null;
     function showToast(msg) {
-      const toast = document.getElementById('toast');
-      const msgEl = document.getElementById('toastMessage');
-      msgEl.textContent = msg;
-      toast.classList.add('show');
-
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
       if (toastTimer) clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => {
-        toast.classList.remove('show');
-      }, 2400);
+      toastTimer = setTimeout(() => el.classList.remove('show'), 2200);
     }
 
     function openResetModal() {
       const modal = document.getElementById('resetModal');
-      const backdrop = document.getElementById('resetModalBackdrop');
-      const panel = document.getElementById('resetModalPanel');
       modal.classList.remove('hidden');
       modal.classList.add('flex');
-      requestAnimationFrame(() => {
-        backdrop.classList.remove('opacity-0');
-        panel.classList.remove('scale-95', 'opacity-0');
-      });
     }
 
     function closeResetModal() {
       const modal = document.getElementById('resetModal');
-      const backdrop = document.getElementById('resetModalBackdrop');
-      const panel = document.getElementById('resetModalPanel');
-      backdrop.classList.add('opacity-0');
-      panel.classList.add('scale-95', 'opacity-0');
-      setTimeout(() => {
-        modal.classList.add('hidden');
-        modal.classList.remove('flex');
-      }, 280);
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
     }
 
     function confirmResetProgress() {
       state.taskStatus = {};
       state.subChecks = {};
       saveState();
-      updateStats();
+      updateProgressSummary();
       renderScheduleList();
       closeResetModal();
-      showToast('Đã đặt lại toàn bộ tiến độ!');
+      showToast('Đã đặt lại tiến độ');
     }
 
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') closeResetModal();
+    });
+
     // =========================================================================
-    // 7. INITIALIZATION
+    // 8. INIT
     // =========================================================================
     window.addEventListener('DOMContentLoaded', () => {
       loadState();
+      syncThemeIcons();
       renderFilters();
-      updateStats();
+      updateProgressSummary();
       renderScheduleList();
-      renderMapTab();
-      renderRulesTab();
+      selectMapZone(state.selectedZone);
+      switchFloorPlan(state.activeFloor);
+      renderMapGrid();
+      renderGuideTab();
       renderHotlineTab();
-
-      // Position sliding pill accurately after layout
-      requestAnimationFrame(updateNavPill);
-    });
-
-    window.addEventListener('resize', () => {
-      requestAnimationFrame(updateNavPill);
+      switchTab('schedule');
     });
   </script>
 </body>
